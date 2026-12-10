@@ -156,13 +156,18 @@ function App() {
           <div className="container"><div className="section-heading"><p className="eyebrow">FEATURES & MODULES</p><h2>Everything Your Business Needs to Stay Organized</h2><p>From inventory management to sales, deliveries, and reporting, SAGA brings essential business operations together in one organized platform.</p></div>
             <article className="feature-lead"><div className="feature-copy"><span className="feature-number">01</span><h3>Dashboard & Business Overview</h3><p>Get a consolidated view of business activity, sales performance, inventory status, and important operational information.</p><ul><li>Business activity overview</li><li>Sales and revenue summaries</li><li>Inventory status</li></ul></div><img src="/screenshots/SAGA_dashboard_3200x2000.png" alt="SAGA Inventory dashboard and business overview" loading="lazy" width="3200" height="2000" /></article>
             <div className="feature-grid">
-              {[['02','Products & Inventory','Organize your product catalog and maintain visibility into available stock.','SAGA_products_3200x2000.png','Product catalog, categories, adjustments, low stock'],['03','Customers & Suppliers','Keep customer and supplier information organized and accessible.','SAGA_customers_3200x2000.png','Customers, suppliers, sellers, balances'],['04','Sales & Receipts','Manage sales transactions and review payment information.','SAGA_sales_3200x2000.png','Sales records, receipts, payment visibility'],['05','Packaging Management','Organize order preparation and packaging activities.','SAGA_packaging_3200x2000.png','Packaging status and staff assignment']].map(([number,title,description,file,caption]) => <article className="feature-card" key={title}><span className="feature-number">{number}</span><h3>{title}</h3><p>{description}</p><img src={`/screenshots/${file}`} alt={`${title} in SAGA Inventory`} loading="lazy" width="3200" height="2000" /><small>{caption}</small></article>)}</div>
-            <div className="feature-grid feature-grid-wide"><article className="feature-card"><span className="feature-number">06</span><h3>Delivery Management</h3><p>Organize delivery assignments and monitor delivery progress.</p><img src="/screenshots/SAGA_deliveries_3200x2000.png" alt="SAGA Inventory delivery management" loading="lazy" width="3200" height="2000" /><small>Rider assignment, rescheduling, cancellation</small></article><article className="feature-card"><span className="feature-number">07</span><h3>Returns & Expenses</h3><p>Keep returned products and operational expenses organized in the same environment.</p><div className="split-images"><img src="/screenshots/saga-returns.png" alt="SAGA Inventory product returns" loading="lazy" /><img src="/screenshots/saga-expenses.png" alt="SAGA Inventory operational expenses" loading="lazy" /></div></article><article className="feature-card"><span className="feature-number">08</span><h3>Reports & Analytics</h3><p>Review important business information through organized reports and dashboard summaries.</p><img src="/screenshots/SAGA_reports_3200x2000.png" alt="SAGA Inventory reports and analytics" loading="lazy" width="3200" height="2000" /><small>Sales, payments, inventory, operational costs</small></article></div>
+              {[['02','Products & Inventory','Organize your product catalog and maintain visibility into available stock.','SAGA_products_3200x2000.png','Product catalog, categories, adjustments, low stock','products-inventory'],['03','Customers & Suppliers','Keep customer and supplier information organized and accessible.','SAGA_customers_3200x2000.png','Customers, suppliers, sellers, balances','customers-suppliers'],['04','Sales & Receipts','Manage sales transactions and review payment information.','SAGA_sales_3200x2000.png','Sales records, receipts, payment visibility','sales-management'],['05','Packaging Management','Organize order preparation and packaging activities.','SAGA_packaging_3200x2000.png','Packaging status and staff assignment','packaging-management']].map(([number,title,description,file,caption,id]) => <article id={id} className="feature-card" key={title}><span className="feature-number">{number}</span><h3>{title}</h3><p>{description}</p><img src={`/screenshots/${file}`} alt={`${title} in SAGA Inventory`} loading="lazy" width="3200" height="2000" /><small>{caption}</small></article>)}</div>
+            <div className="feature-grid feature-grid-wide"><article id="delivery-operations" className="feature-card"><span className="feature-number">06</span><h3>Delivery Management</h3><p>Organize delivery assignments and monitor delivery progress.</p><img src="/screenshots/SAGA_deliveries_3200x2000.png" alt="SAGA Inventory delivery management" loading="lazy" width="3200" height="2000" /><small>Rider assignment, rescheduling, cancellation</small></article><article id="returns-expenses" className="feature-card"><span className="feature-number">07</span><h3>Returns & Expenses</h3><p>Keep returned products and operational expenses organized in the same environment.</p><div className="split-images"><img src="/screenshots/saga-returns.png" alt="SAGA Inventory product returns" loading="lazy" /><img src="/screenshots/saga-expenses.png" alt="SAGA Inventory operational expenses" loading="lazy" /></div></article><article id="business-reporting" className="feature-card"><span className="feature-number">08</span><h3>Reports & Analytics</h3><p>Review important business information through organized reports and dashboard summaries.</p><img src="/screenshots/SAGA_reports_3200x2000.png" alt="SAGA Inventory reports and analytics" loading="lazy" width="3200" height="2000" /><small>Sales, payments, inventory, operational costs</small></article></div>
           </div>
         </section>
 
-        <section id="screenshots" className="section"><div className="container"><div className="section-heading"><p className="eyebrow">APPLICATION GALLERY</p><h2>Explore the SAGA Inventory Interface</h2><p>Take a closer look at the workspace designed to help your team manage inventory, sales, customers, deliveries, and everyday operations.</p></div>
-          <div className="gallery"><div className="gallery-main"><button type="button" className="image-button" onClick={() => setLightboxOpen(true)} aria-label={`Open ${screenshots[selectedShot].name} screenshot in full screen`}><img src={`/screenshots/${screenshots[selectedShot].file}`} alt={`${screenshots[selectedShot].name} in SAGA Inventory`} width="3200" height="2000" /></button><div className="gallery-caption"><div><span>{String(selectedShot + 1).padStart(2,'0')} / {screenshots.length}</span><h3>{screenshots[selectedShot].name}</h3><p>{screenshots[selectedShot].description}</p></div><div className="gallery-controls"><button type="button" onClick={() => openShot(selectedShot - 1)} aria-label="Previous screenshot">←</button><button type="button" onClick={() => openShot(selectedShot + 1)} aria-label="Next screenshot">→</button></div></div></div><div className="thumbnail-grid">{screenshots.map((shot, index) => <button type="button" key={shot.name} className={index === selectedShot ? 'thumbnail active' : 'thumbnail'} onClick={() => setSelectedShot(index)} aria-pressed={index === selectedShot}><img src={`/screenshots/${shot.file}`} alt="" loading="lazy" /><span>{shot.name}</span></button>)}</div></div>
+        <section id="screenshots" className="section gallery-section"><div className="container"><div className="section-heading"><p className="eyebrow">APPLICATION GALLERY</p><h2>Explore the SAGA Inventory Interface</h2><p>See how SAGA organizes inventory, sales, customers, deliveries, and everyday operations.</p></div>
+          <div className="gallery" onKeyDown={(event) => {
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+              event.preventDefault()
+              openShot(selectedShot + (event.key === 'ArrowRight' ? 1 : -1))
+            }
+          }}><div className="gallery-main"><button type="button" className="image-button" onClick={() => setLightboxOpen(true)} aria-label={`Open ${screenshots[selectedShot].name} screenshot in full screen`}><img src={`/screenshots/${screenshots[selectedShot].file}`} alt={`${screenshots[selectedShot].name} in SAGA Inventory`} width="3200" height="2000" /></button><div className="gallery-caption"><div aria-live="polite" aria-atomic="true"><span>{String(selectedShot + 1).padStart(2,'0')} / {screenshots.length}</span><h3>{screenshots[selectedShot].name}</h3><p>{screenshots[selectedShot].description}</p></div><div className="gallery-controls"><button type="button" onClick={() => openShot(selectedShot - 1)} aria-label="Previous screenshot">←</button><button type="button" onClick={() => openShot(selectedShot + 1)} aria-label="Next screenshot">→</button></div></div></div><div className="thumbnail-grid">{screenshots.map((shot, index) => <button type="button" key={shot.name} className={index === selectedShot ? 'thumbnail active' : 'thumbnail'} onClick={() => setSelectedShot(index)} aria-label={`Show ${shot.name} screenshot`} aria-pressed={index === selectedShot}><img src={`/screenshots/${shot.file}`} alt="" loading="lazy" /><span>{shot.name}</span></button>)}</div></div>
         </div></section>
 
         <section id="demo" className="section section-dark"><div className="container"><div className="section-heading light"><p className="eyebrow">INTERACTIVE PRODUCT PREVIEW</p><h2>Experience SAGA Inventory in Action</h2><p>Explore how SAGA Inventory organizes everyday business operations through a guided, interactive product experience.</p><div className="demo-disclosure">This demonstration uses sample data and does not connect to a live SAGA Inventory account.</div></div>
@@ -183,7 +188,54 @@ function App() {
         </div></section>
       </main>
 
-      <footer className="footer"><div className="container footer-grid"><div><a className="brand footer-brand" href="#top"><span className="brand-mark">S</span><span>SAGA <b>Inventory</b></span></a><p>Your Business, Under Control.</p></div><nav aria-label="Footer navigation"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#screenshots">Screenshots</a><a href="#demo">Interactive Demo</a><a href="#how-it-works">How It Works</a><a href="#user-roles">User Roles</a><a href="#contact">Contact</a></nav><p className="copyright">© {new Date().getFullYear()} SAGA Inventory</p></div></footer>
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-main">
+            <div className="footer-intro">
+              <a className="brand footer-brand" href="#top" aria-label="SAGA Inventory home"><span className="brand-mark" aria-hidden="true">S</span><span>SAGA <b>Inventory</b></span></a>
+              <p className="footer-positioning">BUSINESS MANAGEMENT SOFTWARE</p>
+              <h2>Run Your Business With Greater Clarity.</h2>
+              <p className="footer-description">Manage inventory, sales, customers, suppliers, packaging, deliveries, and everyday business operations through one organized platform.</p>
+              <div className="footer-actions">
+                <a className="button button-primary" href="#contact">Request a Demo</a>
+                <a className="footer-secondary-link" href="#overview">Explore the Platform</a>
+              </div>
+            </div>
+            <nav className="footer-nav" aria-labelledby="footer-product-heading">
+              <h2 id="footer-product-heading">Product</h2>
+              <a href="#overview">Overview</a>
+              <a href="#features">Features</a>
+              <a href="#screenshots">Screenshots</a>
+              <a href="#demo">Interactive Demo</a>
+              <a href="#how-it-works">How It Works</a>
+              <a href="#user-roles">User Roles</a>
+            </nav>
+            <nav className="footer-nav" aria-labelledby="footer-solutions-heading">
+              <h2 id="footer-solutions-heading">Solutions</h2>
+              <a href="#products-inventory">Inventory Management</a>
+              <a href="#products-inventory">Product &amp; Stock Management</a>
+              <a href="#sales-management">Sales Management</a>
+              <a href="#customers-suppliers">Customer &amp; Supplier Management</a>
+              <a href="#packaging-management">Packaging Management</a>
+              <a href="#delivery-operations">Delivery Operations</a>
+              <a href="#returns-expenses">Returns &amp; Expenses</a>
+              <a href="#business-reporting">Business Reporting</a>
+            </nav>
+            <nav className="footer-nav" aria-labelledby="footer-company-heading">
+              <h2 id="footer-company-heading">Company</h2>
+              <a href="#contact">Contact</a>
+              <a href="#contact">Request a Demo</a>
+            </nav>
+          </div>
+          <section className="footer-trust" aria-labelledby="footer-trust-heading">
+            <h2 id="footer-trust-heading">Trust &amp; Transparency</h2>
+            <p>Privacy, service terms, and security documents are not published on this website. The demo-request form is not connected to a submission service.</p>
+          </section>
+          <div className="footer-bottom">
+            <p className="copyright">© {new Date().getFullYear()} SAGA Inventory. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
 
       {lightboxOpen && <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${screenshots[selectedShot].name} screenshot preview`}><button type="button" className="lightbox-close" onClick={() => setLightboxOpen(false)} aria-label="Close screenshot preview">×</button><img src={`/screenshots/${screenshots[selectedShot].file}`} alt={`${screenshots[selectedShot].name} full-size preview`} /><div className="lightbox-controls"><button type="button" onClick={() => openShot(selectedShot - 1)} aria-label="Previous screenshot">←</button><button type="button" onClick={() => openShot(selectedShot + 1)} aria-label="Next screenshot">→</button></div></div>}
     </>
