@@ -1,32 +1,48 @@
 # SAGA Inventory — Marketing Website
 
-This repository is for the **public marketing website** of SAGA Inventory.
+This repository contains the public marketing website for SAGA Inventory. It presents the existing product, showcases approved screenshots, provides a synthetic interactive demo, and offers a demo-request form interface.
 
-It is not the inventory application. SAGA Inventory is already developed and actively used by staff. This project presents the existing product to prospective business customers, explains its real capabilities, showcases genuine product screens, provides a safe interactive demonstration, and generates demo enquiries.
+This project is separate from the operational SAGA Inventory application. It does not connect to production databases, APIs, authentication, or credentials.
 
-## Start here
+## Technology
 
-Read these files in this order:
+- React 19
+- TypeScript
+- Vite
+- ESLint
+- Static Vite deployment
 
-1. `PROJECT_OVERVIEW.md` — project purpose, audience, scope and success criteria.
-2. `DESIGN.md` — visual identity, colors, typography, layout and responsive rules.
-3. `CONTENT_GUIDELINES.md` — approved positioning, product claims and copy rules.
-4. `ARCHITECTURE.md` — recommended technical structure and integration boundaries.
-5. `PRODUCT_REFERENCE.md` — verified product modules, roles and workflows.
-6. `SECURITY_AND_PRIVACY.md` — data protection and demo safety requirements.
-7. `IMPLEMENTATION_PLAN.md` — staged delivery plan.
-8. `AGENTS.md` — mandatory instructions for AI coding agents.
+## Setup
 
-## Non-negotiable boundary
+```powershell
+npm install
+npm run dev
+```
 
-Do not modify, refactor, redeploy, migrate, or otherwise change the existing SAGA Inventory application as part of this project. Do not connect the marketing website to its production database or privileged APIs. The marketing website must be independently deployable.
+Open the local address printed by Vite.
 
-## Recommended initial workflow
+## Validation
 
-- Create a new repository for the marketing website.
-- Inspect the target repository and current branch before making changes.
-- Implement one task at a time from `IMPLEMENTATION_PLAN.md`.
-- Use genuine screenshots supplied from the running application.
-- Use synthetic data for all interactive demo content.
-- Verify desktop, tablet and mobile layouts before release.
+```powershell
+npm run lint
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+```text
+public/screenshots/  Approved application screenshot assets
+src/App.tsx          Homepage sections and local interactive demo
+src/index.css        SAGA design tokens and responsive styles
+TASK/                Implementation task specifications
+```
+
+## Submission Status
+
+The demo-request form validates input but does not submit to a live service. Live submission remains disabled until an approved form provider or serverless endpoint is supplied.
+
+## Project Boundary
+
+Do not modify or connect this site to the operational SAGA Inventory application. Synthetic demo data is local to the marketing website and reset behavior does not affect production systems.
 
