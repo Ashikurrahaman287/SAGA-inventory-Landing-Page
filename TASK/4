@@ -1,0 +1,337 @@
+# TASK 04 — PRODUCT OVERVIEW & VALUE PROPOSITION
+
+## Objective
+
+Build the Product Overview and Value Proposition section of the SAGA Inventory public marketing website.
+
+The section must clearly explain the product, its purpose, its core business value, and the operational problems it helps businesses manage.
+
+The website must remain a separate project from the existing operational SAGA Inventory application.
+
+**Important: All implementation must remain compatible with deployment to Vercel production.**
+
+---
+
+## 1. Initial Inspection
+
+Before making changes:
+
+1. Read AGENTS.md and all relevant project documentation.
+2. Inspect the completed Tasks 01, 02, and 03.
+3. Review the current homepage and existing reusable components.
+4. Inspect the official SAGA logo and generated application screenshots.
+5. Review PRODUCT_REFERENCE.md and CONTENT_GUIDELINES.md carefully.
+6. Identify the existing framework, build configuration, and Vercel deployment setup.
+
+Preserve all previously completed work.
+
+Do not rebuild the navigation, hero, or design system.
+
+---
+
+## 2. Section Placement
+
+Place the Product Overview section directly after the homepage Hero section.
+
+Use a semantic section ID:
+
+`overview`
+
+Ensure the navigation link from Task 03 correctly targets this section.
+
+Do not duplicate the hero content.
+
+---
+
+## 3. Section Introduction
+
+Use this heading:
+
+**One Platform to Manage Your Business Operations**
+
+Supporting description:
+
+"SAGA Inventory brings your essential inventory and daily business operations together in one organized workspace — helping your team manage stock, sales, customers, suppliers, and deliveries with greater clarity."
+
+Use a clear visual hierarchy and readable text width.
+
+---
+
+## 4. Product Overview Layout
+
+Create a premium two-column or equivalent editorial layout.
+
+### Left Side — Product Description
+
+Include:
+
+**Built for Everyday Business Operations**
+
+"SAGA Inventory is a web-based business management platform designed to help teams organize inventory and manage essential operational activities from one place."
+
+Include three concise value statements:
+
+**Organized Inventory**
+"Keep product information, categories, and stock levels organized."
+
+**Connected Operations**
+"Manage sales, customer records, packaging, deliveries, and returns in a connected workflow."
+
+**Operational Visibility**
+"Review business activity, outstanding payments, inventory status, and operational reports."
+
+Use simple icons consistent with the existing design system.
+
+### Right Side — Software Preview
+
+Use the actual generated SAGA Inventory Dashboard screenshot.
+
+Requirements:
+- Use the original screenshot asset.
+- Preserve its original aspect ratio.
+- Display it in a premium software-preview frame.
+- Use restrained border, shadow, and rounded corners.
+- Avoid stretching, distortion, or unnecessary cropping.
+- Add an appropriate descriptive alt attribute.
+
+If the asset is unavailable, use a clean temporary placeholder and report the missing asset.
+
+Do not generate fake software screenshots.
+
+---
+
+## 5. Business Value Cards
+
+Below the introductory layout, create three balanced cards.
+
+### Card 1 — Better Inventory Control
+
+Description:
+
+"Keep track of product information, stock levels, low-stock items, and inventory adjustments."
+
+### Card 2 — Smoother Daily Operations
+
+Description:
+
+"Organize sales, receipts, packaging, delivery assignments, and product returns in one system."
+
+### Card 3 — Clearer Business Visibility
+
+Description:
+
+"Review sales activity, outstanding balances, stock information, and operational expenses through organized dashboards and reports."
+
+Each card should include:
+- One appropriate icon.
+- Short heading.
+- Supporting description.
+- Consistent card spacing.
+- Subtle hover interaction.
+
+Do not use excessive animations or decorative effects.
+
+---
+
+## 6. Product Facts & Accuracy
+
+Use the following product positioning accurately:
+
+- SAGA Inventory is an existing web-based operational application.
+- It supports product and category management.
+- It supports inventory and stock adjustments.
+- It supports customers, suppliers, and sellers.
+- It supports sales, receipts, and outstanding balances.
+- It supports packaging and delivery workflows.
+- It supports returns and operational expenses.
+- It provides dashboards and reports.
+- It supports Admin, Moderator, and Rider roles.
+
+Do not claim unsupported capabilities such as:
+
+- Live GPS tracking.
+- Automated route optimization.
+- Predictive AI inventory forecasting.
+- Fully automated purchasing.
+- Formal double-entry accounting.
+- Automatic bank reconciliation.
+- Guaranteed business growth.
+- Unsupported third-party integrations.
+
+Never fabricate customer counts, active users, transaction volumes, testimonials, or performance statistics.
+
+---
+
+## 7. CTA
+
+At the bottom of the section, include a subtle CTA:
+
+**See How SAGA Works**
+
+Supporting text:
+
+"Explore how SAGA Inventory helps organize everyday business operations."
+
+Button:
+
+**Explore How It Works**
+
+Link to the future How It Works section using an anchor ID.
+
+Do not create the How It Works section in this task.
+
+---
+
+## 8. Responsive Design
+
+Desktop:
+- Balanced editorial layout.
+- Large readable product screenshot.
+- Clear hierarchy.
+- Generous whitespace.
+
+Tablet:
+- Adapt column widths.
+- Maintain screenshot visibility and text readability.
+
+Mobile:
+- Stack content vertically.
+- Ensure cards fit the viewport.
+- Keep screenshot proportions.
+- Prevent horizontal scrolling.
+- Use appropriate spacing and typography.
+
+Follow the responsive design tokens from Task 02.
+
+---
+
+## 9. Vercel Production Readiness — Mandatory
+
+This task must not introduce anything that prevents a successful Vercel production build or deployment.
+
+Follow these requirements:
+
+### Framework Compatibility
+- Preserve the framework and build system established in Task 01.
+- Do not introduce an incompatible framework.
+- Avoid unnecessary server-side dependencies.
+- Use supported frontend features.
+
+### Asset Handling
+- Store static assets in the correct public asset location.
+- Use production-safe asset paths.
+- Ensure screenshot and logo references resolve correctly after deployment.
+- Do not use local machine absolute paths.
+- Do not rely on temporary development URLs.
+
+### Build Safety
+- Ensure the new section builds successfully.
+- Avoid browser-only APIs during server-side rendering if the project uses SSR.
+- Avoid accessing `window`, `document`, or `localStorage` during server rendering.
+- Avoid hydration mismatches if SSR is used.
+- Do not introduce unnecessary client-side JavaScript.
+
+### Environment Variables
+- Do not introduce unnecessary environment variables.
+- Never expose secrets in frontend code.
+- Do not connect to production Supabase or operational APIs.
+
+### Deployment Configuration
+- Preserve existing Vercel configuration.
+- Do not create unnecessary `vercel.json` rewrites or redirects.
+- Do not change deployment output settings without justification.
+- Ensure the existing Vercel build command and output configuration remain valid.
+
+### Performance
+- Use optimized image loading where appropriate.
+- Avoid unnecessarily large dependencies.
+- Prevent layout shifts from images.
+- Avoid oversized animations and scripts.
+
+---
+
+## 10. SEO & Accessibility
+
+Requirements:
+
+- Use a semantic section with the correct ID.
+- Use a logical heading hierarchy.
+- Provide meaningful image alt text.
+- Maintain readable contrast.
+- Support keyboard navigation for interactive elements.
+- Avoid duplicate H1 elements.
+- Preserve the homepage metadata established in Task 03.
+
+---
+
+## 11. Restrictions
+
+- Do not modify the existing operational SAGA Inventory application.
+- Do not connect to production Supabase.
+- Do not create backend APIs.
+- Do not introduce authentication.
+- Do not create the Features section.
+- Do not create the How It Works section.
+- Do not create User Roles or Contact sections.
+- Do not fabricate product capabilities.
+- Do not deploy to production yet.
+- Do not proceed to Task 05.
+
+---
+
+## 12. Verification
+
+After implementation:
+
+1. Run the local development server.
+2. Confirm the homepage navigation and hero still work.
+3. Verify the Product Overview section appears in the correct position.
+4. Verify the Dashboard screenshot loads.
+5. Test the How It Works CTA anchor.
+6. Check desktop, tablet, and mobile layouts.
+7. Check for horizontal overflow.
+8. Run linting if configured.
+9. Run TypeScript checks if configured.
+10. Run the production build.
+11. Inspect the generated build output.
+12. Confirm the project remains compatible with the existing Vercel deployment configuration.
+
+Do not claim Vercel deployment success based only on a local build. Report local verification separately from actual deployment verification.
+
+---
+
+## 13. Acceptance Criteria
+
+Task 04 is complete only when:
+
+1. Product Overview section is implemented.
+2. Approved heading and supporting description are present.
+3. Three product value statements are displayed.
+4. Dashboard screenshot is presented correctly.
+5. Three business value cards are implemented.
+6. CTA links to the future How It Works section.
+7. Responsive layouts work.
+8. Product claims remain accurate.
+9. Existing navigation and hero remain functional.
+10. No production services are connected.
+11. Production build succeeds.
+12. Existing Vercel deployment configuration remains compatible.
+
+---
+
+## 14. Final Report
+
+Provide:
+
+- Components created or updated.
+- Section layout and content implemented.
+- Screenshot assets used.
+- Responsive testing results.
+- SEO and accessibility considerations.
+- Files created or modified.
+- Dependencies added or removed, with reasons.
+- Local production build result.
+- Vercel compatibility findings.
+- Any outstanding blockers.
+
+**Stop after Task 04. Do not start Task 05. Wait for the next task instruction.**

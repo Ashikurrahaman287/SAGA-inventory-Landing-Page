@@ -1,0 +1,427 @@
+# TASK 06 — APPLICATION SCREENSHOTS & GALLERY
+
+## Objective
+
+Build a premium, interactive application screenshot gallery for the SAGA Inventory public marketing website.
+
+The purpose is to let prospective customers visually explore the software interface before requesting a demonstration.
+
+The gallery must use the 12 generated SAGA Inventory application screenshots supplied by the project owner.
+
+This is a marketing presentation only. It must not connect to or interact with the production inventory application.
+
+**All implementation must be Vercel production-ready.**
+
+---
+
+## 1. Initial Inspection
+
+Before implementation:
+
+1. Read AGENTS.md and relevant project documentation.
+2. Inspect completed Tasks 01–05.
+3. Review the current homepage and existing reusable components.
+4. Inspect the repository's public asset directories.
+5. Locate all 12 generated application screenshots.
+6. Identify each screenshot by its actual content.
+7. Inspect the existing image presentation styles and design tokens.
+8. Review the current Vercel configuration and production build setup.
+
+Preserve all previous work.
+
+Do not rebuild existing sections.
+
+---
+
+## 2. Section Placement
+
+Place the screenshot gallery after the Features section.
+
+Use this semantic section ID:
+
+`screenshots`
+
+Add a navigation-compatible anchor.
+
+Section heading:
+
+**Explore the SAGA Inventory Interface**
+
+Supporting description:
+
+"Take a closer look at the workspace designed to help your team manage inventory, sales, customers, deliveries, and everyday operations."
+
+---
+
+## 3. Screenshot Asset Discovery
+
+Locate the 12 generated screenshots.
+
+Identify and organize them using their actual visual content.
+
+Expected screenshot subjects:
+
+1. Dashboard
+2. Products & Inventory
+3. Customers & Suppliers
+4. Sales & Receipts
+5. Packaging Management
+6. Delivery Management
+7. Reports & Analytics
+8. Settings & Configuration
+9. User Management & Roles
+10. Product Returns
+11. Expenses & Operational Costs
+12. Low Stock & Inventory Alerts
+
+Important:
+
+- Do not assume filenames.
+- Inspect the actual image files.
+- Match each screenshot to the correct module.
+- Do not use the wrong screenshot under a feature title.
+- Do not invent missing screenshots.
+- If any screenshot is missing, report it clearly.
+
+Organize the assets using the existing project conventions.
+
+If necessary, use descriptive filenames while preserving the original image files.
+
+---
+
+## 4. Gallery Layout
+
+Create a premium gallery with:
+
+### Main Preview Area
+
+Display a large screenshot preview.
+
+The default selected screenshot should be:
+
+**Dashboard**
+
+Use:
+- White or very light background.
+- Subtle border.
+- Premium rounded frame.
+- Soft shadow.
+- Original image aspect ratio.
+- Clear image presentation.
+
+The screenshot must be large enough for visitors to recognize the software interface.
+
+### Screenshot Selector
+
+Below or beside the main preview, create a thumbnail selector for the available screenshots.
+
+Each thumbnail must show:
+- A small screenshot preview.
+- Its corresponding module name.
+- A visible selected state.
+
+Visitors must be able to select another screenshot.
+
+The main preview should update when a thumbnail is selected.
+
+Do not display empty or broken thumbnail items.
+
+---
+
+## 5. Gallery Navigation
+
+Add previous and next controls.
+
+Requirements:
+
+- Previous button displays the previous screenshot.
+- Next button displays the next screenshot.
+- Selecting a thumbnail changes the main image.
+- The active thumbnail is visually distinguished.
+- Navigation should wrap around only if that behavior is clear and intuitive.
+- Keyboard-accessible controls.
+- Clear accessible labels.
+
+Avoid autoplay.
+
+Do not force visitors through an automatic slideshow.
+
+---
+
+## 6. Screenshot Information
+
+For the selected screenshot, display:
+
+- Module name.
+- One short description.
+- Optional small category label.
+
+Use these descriptions:
+
+### Dashboard
+"Get a consolidated view of sales activity, inventory status, and business performance."
+
+### Products & Inventory
+"Organize product records, categories, stock quantities, and inventory adjustments."
+
+### Customers & Suppliers
+"Keep customer, supplier, and seller information organized."
+
+### Sales & Receipts
+"Review sales transactions, receipts, collected payments, and outstanding balances."
+
+### Packaging Management
+"Organize order preparation and packaging progress."
+
+### Delivery Management
+"Manage delivery assignments, rider information, and delivery progress."
+
+### Reports & Analytics
+"Review sales, payment, inventory, and operational summaries."
+
+### Settings & Configuration
+"Manage workspace preferences and system configuration."
+
+### User Management & Roles
+"Manage team members and their access permissions."
+
+### Product Returns
+"Review returned products and their processing status."
+
+### Expenses & Operational Costs
+"Organize operational expenses and review expense summaries."
+
+### Low Stock & Inventory Alerts
+"Identify products that require stock attention."
+
+Do not add unsupported feature claims.
+
+---
+
+## 7. Full-Screen Preview
+
+Provide a way to inspect the selected screenshot at a larger size.
+
+Preferred behavior:
+
+- Open a modal or lightbox.
+- Display the selected screenshot without distortion.
+- Provide a close button.
+- Allow closing with Escape.
+- Prevent background scrolling while open.
+- Restore normal page interaction after closing.
+- Provide accessible labels and keyboard support.
+
+Do not create a fake interactive version of the inventory application.
+
+The preview is an image viewer only.
+
+---
+
+## 8. Visual Design
+
+Follow the existing SAGA design system.
+
+Colors:
+
+- Deep Teal: `#102A2A`
+- Primary Teal: `#0F766E`
+- Mint Accent: `#2DD4BF`
+- Soft Mint: `#F0FDFA`
+- White: `#FFFFFF`
+- Page Background: `#F6FAF9`
+- Primary Text: `#102A2A`
+- Secondary Text: `#526565`
+- Border: `#DCE8E5`
+
+Typography: Inter.
+
+Maintain:
+- Enterprise SaaS presentation.
+- Clean gallery composition.
+- Consistent screenshot frames.
+- Subtle shadows.
+- Balanced spacing.
+- Clear active states.
+- Responsive thumbnail layout.
+
+Do not introduce a new visual theme.
+
+---
+
+## 9. Responsive Behavior
+
+Desktop:
+- Large screenshot preview.
+- Horizontal thumbnail selector or organized grid.
+- Previous and next controls.
+- Comfortable spacing.
+
+Tablet:
+- Adapt preview and thumbnail layout.
+- Maintain readable module labels.
+
+Mobile:
+- Full-width screenshot preview.
+- Horizontally scrollable thumbnail selector or compact grid.
+- Accessible navigation controls.
+- Lightbox must fit the screen.
+- Prevent horizontal page overflow.
+
+Never distort the original screenshot proportions.
+
+---
+
+## 10. Performance Optimization
+
+The gallery contains multiple relatively large images.
+
+Implement appropriate performance practices:
+
+- Lazy-load screenshots that are not initially visible.
+- Prioritize the default Dashboard screenshot.
+- Use explicit image dimensions or aspect-ratio containers.
+- Avoid layout shifts.
+- Use optimized formats where suitable and practical.
+- Avoid loading duplicate image files.
+- Do not unnecessarily preload all 12 full-resolution images.
+- Ensure the lightbox uses the correct high-resolution source when available.
+
+Preserve the original screenshots.
+
+Do not reduce image quality excessively.
+
+---
+
+## 11. Vercel Production Readiness — Mandatory
+
+### Asset Paths
+- Use production-safe static asset paths.
+- Do not reference local filesystem absolute paths.
+- Ensure every image resolves after production build.
+- Do not rely on development-only asset URLs.
+
+### Framework Compatibility
+- Follow the existing framework and component conventions.
+- Avoid unnecessary dependencies.
+- Ensure modal and gallery interactions work with the current rendering architecture.
+- Avoid server-side rendering errors if SSR is used.
+
+### Browser Compatibility
+- Use supported browser APIs.
+- Handle event listeners and cleanup correctly.
+- Avoid accessing browser-only APIs during server rendering.
+
+### Security
+- Do not expose secrets.
+- Do not connect to production Supabase.
+- Do not load production application data.
+- Do not introduce unnecessary external image services.
+
+### Vercel Configuration
+- Preserve existing Vercel configuration.
+- Do not add unnecessary rewrites or redirects.
+- Do not change the build output directory without justification.
+- Ensure the static screenshot assets are included in production output.
+
+---
+
+## 12. Accessibility
+
+Requirements:
+
+- Descriptive alt text for every screenshot.
+- Accessible thumbnail buttons.
+- Keyboard-accessible previous and next controls.
+- Visible focus indicators.
+- Accessible modal behavior.
+- Escape key support.
+- Appropriate focus management.
+- Respect reduced-motion preferences.
+
+Do not communicate the selected state through color alone.
+
+---
+
+## 13. Restrictions
+
+- Do not modify the original screenshots.
+- Do not connect to the live inventory application.
+- Do not create authentication.
+- Do not create a backend or API.
+- Do not simulate editable software controls.
+- Do not add fake live application interactions.
+- Do not build the Interactive Product Demo.
+- Do not build How It Works.
+- Do not build User Roles.
+- Do not build Contact.
+- Do not deploy to production.
+- Do not proceed to Task 07.
+
+---
+
+## 14. Verification
+
+After implementation:
+
+1. Run the development server.
+2. Verify all 12 screenshot assets are correctly identified.
+3. Confirm every available thumbnail loads.
+4. Test thumbnail selection.
+5. Test previous and next controls.
+6. Test full-screen preview.
+7. Test Escape-to-close behavior.
+8. Test keyboard navigation.
+9. Test desktop, tablet, and mobile layouts.
+10. Check for horizontal overflow.
+11. Inspect image loading and layout stability.
+12. Run linting if configured.
+13. Run TypeScript checks if configured.
+14. Run the production build.
+15. Inspect build output for missing image assets.
+16. Confirm compatibility with the existing Vercel configuration.
+
+If any screenshot is missing, clearly identify it in the final report.
+
+---
+
+## 15. Acceptance Criteria
+
+Task 06 is complete only when:
+
+1. Gallery section is implemented.
+2. All available screenshots are correctly identified.
+3. Dashboard is the default selected screenshot.
+4. Thumbnail selection works.
+5. Previous and next navigation works.
+6. Full-screen preview works.
+7. Images retain their original proportions.
+8. Responsive behavior works.
+9. Accessibility requirements are addressed.
+10. Image loading is optimized.
+11. Previous website sections remain functional.
+12. Production build succeeds.
+13. Vercel production compatibility is maintained.
+
+---
+
+## 16. Final Report
+
+Provide:
+
+- Screenshot assets discovered.
+- Screenshot filenames and their corresponding modules.
+- Missing screenshots, if any.
+- Gallery components created.
+- Navigation behavior implemented.
+- Lightbox functionality.
+- Responsive testing results.
+- Accessibility implementation.
+- Image optimization details.
+- Files created or modified.
+- Dependencies added or removed.
+- Local production build result.
+- Vercel compatibility findings.
+- Outstanding issues.
+
+**Stop after Task 06. Do not start Task 07. Wait for the next task instruction.**

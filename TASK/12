@@ -1,0 +1,560 @@
+# TASK 12 — FINAL TESTING & DEPLOYMENT READINESS
+
+## Objective
+
+Perform the final comprehensive testing and production-readiness verification of the SAGA Inventory marketing website.
+
+The goal is to ensure the website is stable, responsive, secure, performant, and ready for deployment to Vercel.
+
+This task must verify the actual implementation from Tasks 01–11.
+
+**Important: Prepare the project for production deployment, but do not deploy without explicit authorization.**
+
+---
+
+## 1. Initial Inspection
+
+Before testing:
+
+1. Read AGENTS.md.
+2. Read all relevant project documentation.
+3. Inspect the completed Tasks 01–11.
+4. Inspect the complete repository structure.
+5. Review package.json and lockfile.
+6. Review build scripts.
+7. Review environment variable usage.
+8. Review Vercel configuration.
+9. Review static assets.
+10. Review the Git working tree and current branch.
+
+Identify the actual project framework and deployment configuration.
+
+Do not assume the project uses a particular framework if the repository indicates otherwise.
+
+Preserve all completed functionality.
+
+---
+
+## 2. Production Build Verification
+
+Run the complete production build.
+
+Verify:
+
+- Build completes successfully.
+- No compilation errors.
+- No TypeScript errors, if configured.
+- No lint errors, if configured.
+- No missing imports.
+- No unresolved dependencies.
+- No missing assets.
+- No invalid configuration.
+- No build-time environment errors.
+
+If errors occur:
+
+1. Identify the root cause.
+2. Fix the issue safely.
+3. Rerun the relevant checks.
+4. Run the production build again.
+
+Do not hide errors by disabling checks or weakening TypeScript configuration.
+
+---
+
+## 3. Complete Website Functional Testing
+
+Test every implemented section.
+
+### A. Navigation and Hero
+
+- Logo links to the homepage.
+- Navigation links work.
+- Sticky navigation behaves correctly.
+- Mobile menu opens and closes.
+- Request a Demo points to `#contact`.
+- Explore Features points to `#features`.
+- Hero content displays correctly.
+
+### B. Product Overview
+
+- Section displays correctly.
+- Dashboard screenshot loads.
+- All internal links work.
+- Responsive layout is correct.
+
+### C. Features and Modules
+
+- All eight modules display.
+- Descriptions are accurate.
+- Images load correctly.
+- Links and interactions work.
+
+### D. Application Screenshots
+
+- All twelve screenshot categories are represented where assets are available.
+- Main preview works.
+- Thumbnail selection works.
+- Previous and next controls work.
+- Modal or lightbox opens and closes.
+- Escape closes the lightbox.
+- Keyboard interaction works.
+- Images are not distorted.
+
+### E. Interactive Product Demo
+
+Test all five modules:
+
+1. Dashboard.
+2. Products.
+3. Customers.
+4. Sales.
+5. Deliveries.
+
+Verify:
+
+- Navigation works.
+- Search works.
+- Filters work.
+- Detail views work.
+- Receipt preview works.
+- Reset behavior works where implemented.
+- No production API or database requests occur.
+- All demonstration data is synthetic.
+
+### F. How It Works
+
+- All five stages appear.
+- Workflow sequence is clear.
+- Screenshots load.
+- CTA destinations work.
+
+### G. User Roles and Access
+
+- Admin description is accurate.
+- Moderator description is accurate.
+- Rider description is accurate.
+- Comparison table is readable.
+- No unsupported permission claims appear.
+
+### H. Demo Request and Contact
+
+- All form fields display.
+- Required-field validation works.
+- Email validation works.
+- Phone validation works.
+- Duplicate submissions are prevented.
+- Loading state works.
+- Error state works.
+- Success state only appears after confirmed acceptance.
+- No fake submission success is displayed.
+- Live submission configuration is accurately documented.
+
+### I. Footer
+
+- All links work.
+- No broken policy links.
+- Logo and description display correctly.
+- Copyright year is correct.
+
+---
+
+## 4. Responsive Testing
+
+Test the entire website at the following viewport sizes:
+
+| Device Category | Viewport |
+|---|---|
+| Large desktop | 1920 × 1080 |
+| Desktop | 1440 × 900 |
+| Laptop | 1280 × 800 |
+| Tablet landscape | 1024 × 768 |
+| Tablet | 768 × 1024 |
+| Mobile | 390 × 844 |
+| Small mobile | 360 × 800 |
+
+Verify:
+
+- No horizontal page overflow.
+- No overlapping elements.
+- No clipped content.
+- Navigation works.
+- Screenshots scale correctly.
+- Demo remains usable.
+- Tables remain readable.
+- Forms remain usable.
+- Buttons remain accessible.
+- Footer layout remains correct.
+
+Fix all meaningful responsive issues.
+
+---
+
+## 5. Browser and Runtime Testing
+
+Where browser testing tools are available, inspect the actual running website.
+
+Check:
+
+- Homepage loads.
+- No blank sections.
+- No broken images.
+- No JavaScript runtime errors.
+- No hydration errors if SSR is used.
+- No failed internal navigation.
+- No broken external links.
+- No unexpected redirects.
+- No console errors.
+- No failed critical network requests.
+
+Do not claim browser testing was completed if only a terminal build was performed.
+
+Clearly distinguish automated build checks from actual browser testing.
+
+---
+
+## 6. Security and Privacy Audit
+
+Review the marketing website for security risks.
+
+Check:
+
+- No exposed private API keys.
+- No exposed Supabase service-role keys.
+- No committed secrets.
+- No unnecessary production credentials.
+- No direct production database connections.
+- No production application API dependencies.
+- No unsafe HTML rendering.
+- No unnecessary collection of personal information.
+- No sensitive user data in demo content.
+- No real customer information in screenshots or mockups.
+- No misleading privacy statements.
+
+If the contact form uses a submission provider or backend:
+
+- Verify server-side validation.
+- Verify secrets remain server-side.
+- Verify safe error handling.
+- Verify abuse protection where implemented.
+- Verify that production submissions cannot accidentally reach unauthorized recipients.
+
+Do not modify the operational SAGA Inventory application.
+
+---
+
+## 7. Performance Verification
+
+Run Lighthouse or equivalent checks where available.
+
+Evaluate:
+
+- Performance.
+- Accessibility.
+- Best Practices.
+- SEO.
+
+Record actual scores and findings.
+
+Review:
+
+- Largest image assets.
+- Image loading behavior.
+- JavaScript bundle size.
+- CSS bundle size.
+- Unnecessary dependencies.
+- Layout shifts.
+- Font loading.
+- Render-blocking resources.
+- Excessive animations.
+- Unnecessary network requests.
+
+Fix meaningful performance problems without breaking functionality.
+
+Do not invent Lighthouse scores.
+
+If Lighthouse is unavailable, document that limitation.
+
+---
+
+## 8. SEO Verification
+
+Check:
+
+- Page title.
+- Meta description.
+- Canonical URL, if configured.
+- Open Graph metadata.
+- Social sharing image.
+- Favicon.
+- Language declaration.
+- Heading hierarchy.
+- Image alt text.
+- Robots directives.
+- Sitemap, if appropriate.
+- Robots.txt, if appropriate.
+- Structured data, if implemented.
+
+Ensure metadata does not contain placeholder domains or invented company information.
+
+Verify structured data does not contain fabricated ratings, reviews, pricing, or business details.
+
+---
+
+## 9. Asset and Repository Audit
+
+Review the repository for:
+
+- Unused assets.
+- Duplicate screenshots.
+- Broken asset references.
+- Temporary files.
+- Unnecessary dependencies.
+- Debugging statements.
+- Development-only content accidentally exposed in production.
+- Unused components.
+- Placeholder text.
+- TODO comments that indicate incomplete critical functionality.
+
+Remove only clearly unnecessary files.
+
+Do not delete assets merely because they are not imported directly if they are referenced dynamically.
+
+Preserve documentation and task files.
+
+---
+
+## 10. Vercel Deployment Readiness
+
+Prepare the marketing website for Vercel.
+
+### Framework Configuration
+
+- Confirm the detected framework.
+- Confirm build command.
+- Confirm output directory.
+- Confirm install command.
+- Confirm required runtime version.
+- Preserve existing configuration unless a verified issue requires a change.
+
+### Environment Variables
+
+Prepare a list of required environment variables, if any.
+
+For each variable, document:
+
+- Variable name.
+- Purpose.
+- Whether it is public or private.
+- Whether it is required for production.
+
+Do not include actual secret values in documentation.
+
+If no environment variables are required, state that clearly.
+
+### Routing
+
+- Verify homepage routing.
+- Verify internal section anchors.
+- Verify any actual application routes.
+- Verify refresh behavior for supported routes.
+- Avoid unnecessary redirects or rewrite rules.
+
+### Static Assets
+
+- Confirm all production assets resolve.
+- Confirm image paths work after build.
+- Confirm fonts load correctly.
+- Confirm no local filesystem paths remain.
+
+### Domain
+
+Do not invent or configure a domain unless it has already been verified and authorized.
+
+### Deployment Configuration
+
+- Preserve the existing Vercel project configuration.
+- Do not create a new Vercel project.
+- Do not change deployment targets without authorization.
+- Do not deploy automatically.
+
+---
+
+## 11. Git and Release Preparation
+
+Inspect the current Git branch and working tree.
+
+Requirements:
+
+- Do not overwrite unrelated user changes.
+- Do not reset the repository.
+- Do not force-push.
+- Do not delete branches.
+- Do not commit secrets.
+- Do not modify unrelated repositories.
+
+If appropriate, prepare a concise list of files changed and a suggested commit message.
+
+Do not create a commit or push changes unless explicitly authorized.
+
+---
+
+## 12. Final Production Checklist
+
+Prepare a final checklist covering:
+
+### Application
+- [ ] Homepage loads.
+- [ ] All sections display.
+- [ ] Navigation works.
+- [ ] Interactive demo works.
+- [ ] Contact form behavior is accurate.
+- [ ] Footer works.
+
+### Design
+- [ ] Brand colors are consistent.
+- [ ] Typography is consistent.
+- [ ] Desktop layout verified.
+- [ ] Tablet layout verified.
+- [ ] Mobile layout verified.
+
+### Technical
+- [ ] Production build passes.
+- [ ] TypeScript checks pass, if configured.
+- [ ] Lint checks pass, if configured.
+- [ ] No critical runtime errors.
+- [ ] Assets resolve correctly.
+
+### Security
+- [ ] No exposed secrets.
+- [ ] No production database connection.
+- [ ] No operational application modifications.
+- [ ] Demo uses synthetic data.
+
+### SEO and Performance
+- [ ] Metadata verified.
+- [ ] Social metadata verified.
+- [ ] Images optimized.
+- [ ] Accessibility reviewed.
+- [ ] Performance reviewed.
+
+### Vercel
+- [ ] Build configuration verified.
+- [ ] Output configuration verified.
+- [ ] Environment variables documented.
+- [ ] Routing verified.
+- [ ] Deployment configuration preserved.
+- [ ] Ready for authorized deployment.
+
+Mark each item accurately.
+
+Use:
+- PASS
+- FAIL
+- NOT TESTED
+- NOT APPLICABLE
+
+Do not mark an item PASS without evidence.
+
+---
+
+## 13. Deployment Authorization Rule
+
+This task is a deployment-readiness task, not automatic deployment authorization.
+
+**DO NOT:**
+
+- Deploy to production.
+- Trigger a production deployment.
+- Create a new Vercel project.
+- Change the existing production domain.
+- Modify DNS records.
+- Connect the marketing website to the operational application.
+- Change production environment variables.
+- Push to a production deployment branch without authorization.
+
+The project must be prepared and verified so that deployment can be performed after the owner approves it.
+
+---
+
+## 14. Final Acceptance Criteria
+
+Task 12 is complete only when:
+
+1. All eleven previous tasks have been reviewed.
+2. The complete marketing website is functionally tested.
+3. Responsive layouts are checked.
+4. Production build succeeds.
+5. TypeScript and lint checks pass where configured.
+6. Security and privacy risks are reviewed.
+7. SEO metadata is verified.
+8. Performance is assessed.
+9. Assets and routes are verified.
+10. Vercel configuration is reviewed.
+11. Environment variable requirements are documented.
+12. No critical production blockers remain.
+13. No operational SAGA Inventory services are modified.
+14. No unauthorized deployment occurs.
+15. A final production-readiness report is provided.
+
+---
+
+## 15. Final Report
+
+Provide a complete final report with:
+
+### A. Project Summary
+- Website status.
+- Framework and stack.
+- Main implementation highlights.
+
+### B. Testing Results
+- Build result.
+- TypeScript result.
+- Lint result.
+- Functional testing.
+- Responsive testing.
+- Browser testing.
+- Security audit.
+
+### C. Performance and SEO
+- Actual Lighthouse scores, if available.
+- Performance findings.
+- SEO findings.
+- Accessibility findings.
+
+### D. Vercel Readiness
+- Build command.
+- Output directory.
+- Runtime requirements.
+- Environment variables.
+- Routing configuration.
+- Deployment blockers, if any.
+
+### E. Git Status
+- Current branch.
+- Modified files.
+- Uncommitted changes.
+- Suggested commit message.
+
+### F. Final Status
+
+Choose one:
+
+- **READY FOR PRODUCTION DEPLOYMENT**
+- **READY WITH MINOR ISSUES**
+- **NOT READY — CRITICAL ISSUES REMAIN**
+
+Explain the reason for the selected status.
+
+### G. Next Action
+
+If the project is ready, state:
+
+"The SAGA Inventory marketing website has passed the available production-readiness checks and is ready for an authorized Vercel deployment."
+
+Do not claim deployment has happened.
+
+---
+
+**Stop after Task 12. Do not perform deployment. Wait for explicit deployment authorization from the project owner.**

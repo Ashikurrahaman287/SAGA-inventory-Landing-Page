@@ -1,0 +1,443 @@
+# TASK 10 — DEMO REQUEST & CONTACT
+
+## Objective
+
+Build a professional Demo Request and Contact section for the SAGA Inventory marketing website.
+
+The primary goal is to convert interested visitors into potential customers by providing a clear and trustworthy way to request a product demonstration.
+
+The section should include a polished inquiry form, contact information where verified, and clear submission feedback.
+
+**All implementation must be Vercel production-ready.**
+
+---
+
+## 1. Initial Inspection
+
+Before implementation:
+
+1. Read AGENTS.md and relevant project documentation.
+2. Inspect completed Tasks 01–09.
+3. Review the existing homepage and navigation.
+4. Review the design system.
+5. Review CONTENT_GUIDELINES.md and PRODUCT_REFERENCE.md.
+6. Inspect the existing project architecture and available backend integrations.
+
+Preserve all completed work.
+
+Do not rebuild previous sections.
+
+**Important:** Do not invent company contact details, email addresses, phone numbers, office addresses, or social media URLs. Use only verified information already present in the project documentation or repository.
+
+---
+
+## 2. Section Placement
+
+Place this section near the bottom of the homepage, after User Roles & Access.
+
+Section ID:
+
+`contact`
+
+Eyebrow:
+
+`LET'S TALK ABOUT YOUR BUSINESS`
+
+Main heading:
+
+**See How SAGA Inventory Can Work for Your Business.**
+
+Supporting description:
+
+"Tell us a little about your business and the way you manage inventory today. Our team can help you explore how SAGA Inventory fits your operational needs."
+
+Primary CTA:
+
+`Request a Demo`
+
+---
+
+## 3. Section Layout
+
+Create a polished two-column desktop layout.
+
+### Left Column — Contact Information
+
+Include:
+
+- Short introduction.
+- What visitors can expect after submitting an inquiry.
+- Verified business contact details, if available.
+- Optional product screenshot or subtle interface illustration.
+
+Suggested content:
+
+**Let's Make Your Business Operations Simpler.**
+
+"Whether you're organizing inventory, managing sales, or coordinating deliveries, discover how SAGA Inventory can support your daily operations."
+
+Add three short benefits:
+
+1. Explore the platform.
+2. Discuss your business requirements.
+3. Understand the available workflows.
+
+Do not promise a response time or free consultation unless verified.
+
+### Right Column — Demo Request Form
+
+Create a clean, professional form card.
+
+The form should be easy to understand and complete.
+
+---
+
+## 4. Form Fields
+
+Implement the following fields:
+
+### Required Fields
+
+1. Full Name
+2. Business Name
+3. Work Email
+4. Phone Number
+5. Business Type
+6. Message
+
+### Optional Field
+
+7. Approximate Number of Products
+
+Suggested business type options:
+
+- Retail
+- Wholesale
+- E-commerce
+- Distribution
+- Manufacturing
+- Other
+
+Suggested product-count options:
+
+- Under 100
+- 100–500
+- 501–1,000
+- 1,001–5,000
+- More than 5,000
+- Not sure
+
+Submit button:
+
+`Request My Demo`
+
+Supporting note:
+
+"Your information will only be used to respond to your inquiry."
+
+Do not add unnecessary fields.
+
+---
+
+## 5. Form Validation
+
+Implement client-side validation:
+
+- Required fields must not be empty.
+- Validate email format.
+- Validate phone input without assuming every visitor uses the same country format.
+- Display clear field-level error messages.
+- Prevent duplicate submissions while a request is processing.
+- Preserve entered values when validation fails.
+- Provide an accessible success or error message after submission.
+
+Do not silently discard submissions.
+
+Do not show a success message unless the request has actually been accepted by the configured submission mechanism.
+
+---
+
+## 6. Form Submission Architecture
+
+First inspect whether the project already has a legitimate inquiry submission service.
+
+If a verified backend or form provider is already configured, reuse it if it is appropriate and safe.
+
+Otherwise:
+
+- Do not invent an API endpoint.
+- Do not connect the form to the production SAGA Inventory backend.
+- Do not expose secrets in frontend code.
+- Do not pretend that a form submission succeeded.
+- Keep the form UI ready for a future verified submission integration.
+- Clearly report that live submission is not configured.
+
+If a backend submission mechanism is already available, ensure it:
+
+1. Validates all submitted fields server-side.
+2. Sanitizes and validates user input.
+3. Uses environment variables for private credentials.
+4. Includes basic rate limiting or abuse protection appropriate to the existing architecture.
+5. Handles errors safely.
+6. Does not expose submitted personal information in public responses or logs.
+7. Uses HTTPS in production.
+8. Does not affect the operational SAGA Inventory application.
+
+Do not add a new database or external service merely to complete this task.
+
+---
+
+## 7. Submission Feedback
+
+The interface should support these states:
+
+### Default
+Normal form with enabled submit button.
+
+### Validation Error
+Show clear messages next to invalid fields.
+
+### Submitting
+Show a loading state and prevent duplicate submissions.
+
+### Success
+Only show after the configured submission mechanism confirms acceptance.
+
+Suggested success message:
+
+**Thank you for your interest in SAGA Inventory.**
+
+"Your demo request has been submitted successfully. Our team can follow up using the contact information you provided."
+
+### Submission Failure
+Show a clear error message and allow the visitor to retry.
+
+Never display fake success feedback.
+
+---
+
+## 8. Privacy and Trust
+
+Add a concise privacy statement beneath the form.
+
+Suggested wording:
+
+"By submitting this form, you agree that your information may be used to respond to your inquiry."
+
+If a privacy policy already exists, link to it.
+
+Do not invent a privacy policy URL.
+
+Do not add unnecessary tracking or collect sensitive information.
+
+---
+
+## 9. Design Requirements
+
+Use the established SAGA Inventory design system.
+
+### Brand Colors
+
+- Deep Teal: `#102A2A`
+- Primary Teal: `#0F766E`
+- Mint Accent: `#2DD4BF`
+- Soft Mint: `#F0FDFA`
+- White: `#FFFFFF`
+- Page Background: `#F6FAF9`
+- Primary Text: `#102A2A`
+- Secondary Text: `#526565`
+- Border: `#DCE8E5`
+
+Typography: Inter.
+
+Design characteristics:
+
+- Enterprise SaaS appearance.
+- Clear form hierarchy.
+- Generous spacing.
+- Professional input fields.
+- Consistent border radius.
+- Subtle shadows.
+- Clear focus and validation states.
+- Strong primary CTA.
+- Avoid excessive decorative graphics.
+
+The form should look trustworthy and easy to use.
+
+---
+
+## 10. Navigation Integration
+
+Ensure the existing navigation's `Request a Demo` CTA points to:
+
+`#contact`
+
+Ensure all existing demo-request CTAs throughout the website point to the correct destination.
+
+Do not change unrelated navigation behavior.
+
+---
+
+## 11. Responsive Design
+
+Desktop:
+- Two-column layout.
+- Contact information on the left.
+- Form on the right.
+
+Tablet:
+- Balanced columns or stacked layout depending on available width.
+
+Mobile:
+- Stack content vertically.
+- Full-width form controls.
+- Comfortable spacing.
+- Clear validation messages.
+- Easy-to-tap submit button.
+- No horizontal overflow.
+
+Test common viewport widths.
+
+---
+
+## 12. Accessibility
+
+- Use semantic form elements.
+- Associate labels with inputs.
+- Mark required fields clearly.
+- Use appropriate input types.
+- Provide accessible validation messages.
+- Announce submission status appropriately.
+- Ensure keyboard navigation.
+- Provide visible focus indicators.
+- Maintain sufficient contrast.
+- Do not rely on color alone to indicate errors.
+
+---
+
+## 13. SEO
+
+Use natural language relevant to:
+
+- Inventory management software demo.
+- Business inventory management.
+- Inventory and sales management.
+- Business operations software.
+
+Preserve existing page metadata.
+
+Do not add duplicate title or description tags.
+
+---
+
+## 14. Vercel Production Readiness — Mandatory
+
+### Frontend
+- Preserve the existing framework.
+- Avoid unnecessary dependencies.
+- Ensure all form components compile in production.
+- Use production-safe asset paths.
+
+### Backend, If Already Configured
+- Use server-side validation.
+- Keep private credentials in Vercel environment variables.
+- Never expose API keys or service-role credentials in client-side code.
+- Handle production errors safely.
+- Do not expose internal stack traces.
+
+### Deployment
+- Preserve existing Vercel configuration.
+- Ensure any existing serverless functions follow the repository's conventions.
+- Do not create a new Vercel project.
+- Do not deploy without authorization.
+
+### Production Safety
+- Do not connect to the operational SAGA Inventory database.
+- Do not modify existing production application APIs.
+- Do not send test inquiries to real recipients without authorization.
+
+---
+
+## 15. Restrictions
+
+- Do not invent contact details.
+- Do not invent a submission endpoint.
+- Do not fake successful form submissions.
+- Do not expose private credentials.
+- Do not collect passwords or payment details.
+- Do not create a new database without authorization.
+- Do not modify the operational SAGA Inventory application.
+- Do not modify Tasks 01–09 unnecessarily.
+- Do not build the final footer or SEO polish beyond what is needed here.
+- Do not proceed to Task 11.
+
+---
+
+## 16. Verification
+
+After implementation:
+
+1. Verify all form fields.
+2. Test required-field validation.
+3. Test email validation.
+4. Test phone input validation.
+5. Test optional fields.
+6. Test duplicate-submission prevention.
+7. Test submission loading state.
+8. Verify success feedback only occurs after confirmed acceptance.
+9. Test failure handling.
+10. Verify privacy statement and links.
+11. Test all `#contact` CTA destinations.
+12. Test desktop, tablet, and mobile layouts.
+13. Check keyboard accessibility.
+14. Run linting if configured.
+15. Run TypeScript checks if configured.
+16. Run the production build.
+17. Confirm Vercel compatibility.
+
+If no legitimate submission integration exists, report that live form submission remains unconfigured rather than claiming it works.
+
+---
+
+## 17. Acceptance Criteria
+
+Task 10 is complete only when:
+
+1. Contact section exists.
+2. Demo request form is implemented.
+3. All required fields are present.
+4. Client-side validation works.
+5. Submission states are handled correctly.
+6. No fake success message is possible.
+7. Privacy statement is visible.
+8. Existing Request a Demo links point to `#contact`.
+9. Responsive design works.
+10. Accessibility requirements are addressed.
+11. No production system is modified.
+12. The production build succeeds.
+13. Vercel compatibility is maintained.
+14. Live submission status is accurately documented.
+
+---
+
+## 18. Final Report
+
+Provide:
+
+- Contact section structure.
+- Form fields implemented.
+- Validation behavior.
+- Submission architecture.
+- Whether live submission is configured.
+- Backend or service reused, if applicable.
+- Privacy and security measures.
+- CTA destinations updated.
+- Components created or modified.
+- Responsive testing results.
+- Accessibility checks.
+- Dependencies added or removed.
+- Local production build result.
+- Vercel compatibility findings.
+- Outstanding issues.
+
+**Stop after Task 10. Do not start Task 11. Wait for the next task instruction.**

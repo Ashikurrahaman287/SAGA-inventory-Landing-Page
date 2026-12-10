@@ -1,0 +1,460 @@
+# TASK 05 — FEATURES & MODULES SHOWCASE
+
+## Objective
+
+Build a professional Features & Modules section showcasing the actual capabilities of SAGA Inventory.
+
+The section should help visitors understand what they can manage using the platform and how its modules support everyday business operations.
+
+This must be a premium, visually engaging enterprise SaaS marketing section.
+
+All claims must match the documented capabilities of the existing SAGA Inventory application.
+
+**All implementation must remain compatible with Vercel production deployment.**
+
+---
+
+## 1. Initial Inspection
+
+Before implementation:
+
+1. Read AGENTS.md and all relevant documentation.
+2. Inspect completed Tasks 01–04.
+3. Review PRODUCT_REFERENCE.md carefully.
+4. Review CONTENT_GUIDELINES.md.
+5. Inspect existing components and design tokens.
+6. Inspect the 12 generated application screenshots and identify which ones are available.
+7. Review the current Vercel build and deployment configuration.
+
+Preserve all previous work.
+
+Do not rebuild the existing navigation, hero, product overview, or design system.
+
+---
+
+## 2. Section Placement
+
+Place this section after the Product Overview section.
+
+Use the semantic section ID:
+
+`features`
+
+Ensure the Features navigation link from Task 03 correctly scrolls to this section.
+
+Section heading:
+
+**Everything Your Business Needs to Stay Organized**
+
+Supporting description:
+
+"From inventory management to sales, deliveries, and reporting, SAGA brings essential business operations together in one organized platform."
+
+---
+
+## 3. Feature Presentation Strategy
+
+Do not create a simple grid of identical generic feature cards.
+
+Create a premium editorial-style feature showcase using a combination of:
+
+- Large feature panels.
+- Application screenshot previews.
+- Compact supporting feature cards.
+- Clear headings and descriptions.
+- Consistent icons.
+- Subtle background accents.
+
+The section should feel like a professional software product website.
+
+Use the existing Midnight & Teal design system.
+
+---
+
+## 4. Core Feature Modules
+
+Showcase the following eight modules.
+
+### Module 01 — Dashboard & Business Overview
+
+Description:
+
+"Get a consolidated view of business activity, sales performance, inventory status, and important operational information."
+
+Key capabilities:
+- Business activity overview.
+- Sales and revenue summaries.
+- Inventory status.
+- Recent sales activity.
+- Top product information.
+
+Visual asset:
+Use the generated Dashboard screenshot.
+
+### Module 02 — Products & Inventory
+
+Description:
+
+"Organize your product catalog and maintain visibility into available stock."
+
+Key capabilities:
+- Product catalog management.
+- Product categories.
+- Stock quantity management.
+- Stock adjustments.
+- Low-stock identification.
+- Out-of-stock visibility.
+
+Visual asset:
+Use the generated Products & Inventory screenshot.
+
+### Module 03 — Customers & Suppliers
+
+Description:
+
+"Keep customer and supplier information organized and accessible to authorized team members."
+
+Key capabilities:
+- Customer records.
+- Supplier records.
+- Customer order information.
+- Outstanding balance visibility.
+- Seller information management.
+
+Visual asset:
+Use the generated Customers & Suppliers screenshot.
+
+### Module 04 — Sales & Receipts
+
+Description:
+
+"Manage sales transactions and review payment information in an organized workflow."
+
+Key capabilities:
+- Sales records.
+- Receipt information.
+- Payment collection records.
+- Paid, partial, and unpaid payment visibility.
+- Outstanding balance tracking.
+
+Visual asset:
+Use the generated Sales & Receipts screenshot.
+
+### Module 05 — Packaging Management
+
+Description:
+
+"Organize order preparation and packaging activities before products move to delivery."
+
+Key capabilities:
+- Packaging workflow.
+- Pending packaging visibility.
+- In-progress order tracking.
+- Ready-for-delivery status.
+- Staff assignment information.
+
+Visual asset:
+Use the generated Packaging Management screenshot.
+
+### Module 06 — Delivery Management
+
+Description:
+
+"Organize delivery assignments and monitor delivery progress."
+
+Key capabilities:
+- Delivery records.
+- Rider assignment.
+- Assigned delivery visibility.
+- Out-for-delivery status.
+- Delivery completion updates.
+- Delivery rescheduling and cancellation workflows where supported.
+
+Visual asset:
+Use the generated Delivery Management screenshot.
+
+Do not claim live GPS tracking or automatic route optimization.
+
+### Module 07 — Returns & Expenses
+
+Description:
+
+"Keep returned products and operational expenses organized within the same business management environment."
+
+Key capabilities:
+- Product return records.
+- Return review and processing.
+- Operational expense records.
+- Expense categories.
+- Expense summaries.
+
+Visual asset:
+Use the generated Returns screenshot or Expenses screenshot.
+
+### Module 08 — Reports & Analytics
+
+Description:
+
+"Review important business information through organized reports and dashboard summaries."
+
+Key capabilities:
+- Sales summaries.
+- Payment information.
+- Outstanding balances.
+- Inventory summaries.
+- Low-stock visibility.
+- Operational expense summaries.
+
+Visual asset:
+Use the generated Reports & Analytics screenshot.
+
+Do not claim formal accounting, audited financial reporting, or predictive AI analytics.
+
+---
+
+## 5. Layout & Visual Composition
+
+Use a visually varied layout.
+
+Suggested composition:
+
+### Opening Feature
+A large, wide Dashboard feature panel.
+
+Include:
+- Feature number.
+- Heading.
+- Description.
+- Three short capabilities.
+- Dashboard screenshot.
+
+### Middle Features
+Arrange Products & Inventory, Customers & Suppliers, Sales & Receipts, and Packaging Management in a balanced editorial grid.
+
+Use application screenshots as the visual focus.
+
+### Operational Features
+Show Delivery Management and Returns & Expenses in larger feature panels.
+
+### Closing Feature
+Use Reports & Analytics as a strong concluding feature panel.
+
+Maintain consistent screenshot sizing and presentation styles.
+
+Do not make all eight modules visually identical.
+
+---
+
+## 6. Screenshot Presentation
+
+Use the generated application screenshots already supplied in the repository.
+
+Requirements:
+- Preserve original aspect ratios.
+- Do not stretch or distort screenshots.
+- Use premium browser-style frames where appropriate.
+- Use subtle borders and shadows.
+- Ensure screenshots remain readable.
+- Use responsive image sizing.
+- Avoid cropping important interface elements.
+
+If a screenshot is unavailable:
+- Display a deliberate placeholder.
+- Report the missing asset.
+- Do not generate fake software screenshots.
+- Do not invent a replacement dashboard.
+
+Do not modify original screenshot files.
+
+---
+
+## 7. Interactions
+
+Add only meaningful interactions:
+
+- Subtle card hover effects.
+- Small reveal animations if consistent with the design.
+- Optional links to future product demo sections.
+
+Do not implement fake buttons.
+
+Do not create non-functional filters, search controls, or dashboard interactions in this task.
+
+All interactive elements must have real behavior.
+
+Respect `prefers-reduced-motion`.
+
+---
+
+## 8. Design Requirements
+
+Follow the established design system:
+
+- Deep Teal: `#102A2A`
+- Primary Teal: `#0F766E`
+- Mint Accent: `#2DD4BF`
+- Soft Mint: `#F0FDFA`
+- White: `#FFFFFF`
+- Page Background: `#F6FAF9`
+- Primary Text: `#102A2A`
+- Secondary Text: `#526565`
+- Border: `#DCE8E5`
+
+Typography: Inter.
+
+Maintain:
+- Enterprise SaaS appearance.
+- Consistent typography.
+- Generous whitespace.
+- Clean layouts.
+- Professional icons.
+- Subtle shadows.
+- Consistent corner radius.
+
+Do not introduce a new color palette.
+
+---
+
+## 9. Responsive Design
+
+Desktop:
+- Use wide feature panels and balanced multi-column layouts.
+- Keep application screenshots prominent.
+
+Tablet:
+- Adapt feature grids.
+- Maintain readable descriptions and screenshot proportions.
+
+Mobile:
+- Stack feature content vertically.
+- Ensure images fit the viewport.
+- Keep headings readable.
+- Avoid tiny feature cards.
+- Prevent horizontal overflow.
+
+---
+
+## 10. Vercel Production Readiness — Mandatory
+
+### Framework Compatibility
+- Preserve the existing framework and build system.
+- Use components compatible with the current architecture.
+- Avoid unnecessary server-side dependencies.
+
+### Image Assets
+- Use static assets from the project's public asset directory or existing asset conventions.
+- Use production-safe paths.
+- Do not use local filesystem absolute paths.
+- Confirm all referenced screenshot files exist.
+- Use appropriate image loading and sizing.
+- Avoid layout shifts.
+
+### Performance
+- Avoid unnecessarily large image libraries or UI frameworks.
+- Lazy-load below-the-fold screenshots where appropriate.
+- Prioritize important above-the-fold assets only when relevant.
+- Avoid excessive JavaScript animations.
+- Avoid large background video assets.
+
+### Security
+- Do not expose secrets or API keys.
+- Do not connect to production Supabase.
+- Do not connect to operational application APIs.
+- Keep all feature content static.
+
+### Vercel Configuration
+- Preserve the existing Vercel configuration.
+- Do not introduce unnecessary redirects or rewrites.
+- Ensure all routes and assets work after production build.
+- Do not change the configured output directory without justification.
+
+---
+
+## 11. SEO & Accessibility
+
+Requirements:
+
+- Use a semantic section with ID `features`.
+- Use logical heading hierarchy.
+- Provide descriptive screenshot alt text.
+- Ensure sufficient contrast.
+- Make interactive elements keyboard-accessible.
+- Use descriptive link labels.
+- Avoid duplicate H1 elements.
+
+---
+
+## 12. Restrictions
+
+- Do not modify the existing operational application.
+- Do not connect to production Supabase.
+- Do not create APIs or authentication.
+- Do not implement the interactive product demo.
+- Do not implement How It Works.
+- Do not implement User Roles.
+- Do not implement Contact.
+- Do not invent features or integrations.
+- Do not fabricate customer statistics.
+- Do not deploy to production.
+- Do not proceed to Task 06.
+
+---
+
+## 13. Verification
+
+After implementation:
+
+1. Run the development server.
+2. Verify all eight modules appear correctly.
+3. Verify all screenshot assets load.
+4. Verify the Features navigation anchor works.
+5. Confirm the previous homepage sections remain functional.
+6. Check desktop, tablet, and mobile layouts.
+7. Check for horizontal overflow.
+8. Test all implemented interactions.
+9. Run linting if configured.
+10. Run TypeScript checks if configured.
+11. Run the production build.
+12. Inspect the build output for missing assets or errors.
+13. Confirm existing Vercel configuration remains compatible.
+
+Clearly distinguish local build verification from an actual Vercel deployment.
+
+---
+
+## 14. Acceptance Criteria
+
+Task 05 is complete only when:
+
+1. Features section is implemented.
+2. All eight documented modules are represented.
+3. Product descriptions accurately reflect existing capabilities.
+4. Appropriate application screenshots are used.
+5. Missing screenshot assets are reported.
+6. The layout is visually varied and professional.
+7. Responsive layouts work.
+8. Accessibility requirements are addressed.
+9. Previous website sections remain functional.
+10. No production services are connected.
+11. Production build succeeds.
+12. Vercel deployment compatibility is maintained.
+
+---
+
+## 15. Final Report
+
+Provide:
+
+- Features section implementation summary.
+- Eight modules implemented.
+- Screenshot assets used and missing.
+- Components created or modified.
+- Responsive testing results.
+- Accessibility considerations.
+- Files created or modified.
+- Dependencies added or removed.
+- Local production build result.
+- Vercel compatibility findings.
+- Outstanding issues.
+
+**Stop after Task 05. Do not start Task 06. Wait for the next task instruction.**

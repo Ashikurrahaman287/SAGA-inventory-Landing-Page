@@ -1,0 +1,399 @@
+# TASK 08 — HOW SAGA WORKS
+
+## Objective
+
+Build a professional "How It Works" section for the SAGA Inventory marketing website.
+
+The purpose is to help prospective customers understand how SAGA Inventory organizes their daily business operations through connected modules and workflows.
+
+This is an explanatory marketing section, not a functional application workflow.
+
+**All implementation must be Vercel production-ready.**
+
+---
+
+## 1. Initial Inspection
+
+Before implementation:
+
+1. Read AGENTS.md and relevant project documentation.
+2. Inspect completed Tasks 01–07.
+3. Review the current homepage structure.
+4. Review the established design system.
+5. Review PRODUCT_REFERENCE.md and CONTENT_GUIDELINES.md.
+6. Inspect the existing screenshot assets and interactive demo.
+
+Preserve all completed work.
+
+Do not rebuild previous sections.
+
+---
+
+## 2. Section Placement
+
+Place this section after the Interactive Product Demo.
+
+Section ID:
+
+`how-it-works`
+
+Eyebrow:
+
+`A SIMPLER WAY TO MANAGE YOUR BUSINESS`
+
+Main heading:
+
+**From Inventory to Delivery. Everything in One Organized Workflow.**
+
+Supporting description:
+
+"SAGA Inventory brings essential business operations together, helping your team organize products, manage sales, coordinate deliveries, and maintain better visibility across daily activities."
+
+---
+
+## 3. Workflow Presentation
+
+Present the following five stages in a clear visual sequence.
+
+### Stage 01 — Organize Your Products
+
+Title:
+
+**Build Your Product Catalog**
+
+Description:
+
+"Add products, organize categories, maintain product information, and monitor stock levels from one central place."
+
+Visual reference:
+- Products and Inventory screenshot.
+- Product table.
+- Category labels.
+- Stock status indicators.
+
+### Stage 02 — Manage Customers and Suppliers
+
+Title:
+
+**Keep Business Relationships Organized**
+
+Description:
+
+"Maintain customer and supplier information, review account details, and keep track of outstanding balances."
+
+Visual reference:
+- Customers and Suppliers screenshot.
+- Customer records.
+- Supplier information.
+- Outstanding balance indicators.
+
+### Stage 03 — Record Sales and Payments
+
+Title:
+
+**Manage Sales with Clear Records**
+
+Description:
+
+"Record sales, generate receipts, review payment information, and monitor outstanding customer balances."
+
+Visual reference:
+- Sales and Receipts screenshot.
+- Invoice list.
+- Payment status.
+- Receipt preview.
+
+### Stage 04 — Prepare and Coordinate Orders
+
+Title:
+
+**Organize Packaging and Deliveries**
+
+Description:
+
+"Move orders through packaging and delivery workflows, assign delivery responsibilities, and monitor order statuses."
+
+Visual reference:
+- Packaging Management screenshot.
+- Delivery Management screenshot.
+- Order status indicators.
+
+Do not claim live GPS tracking or automatic route optimization.
+
+### Stage 05 — Review Business Performance
+
+Title:
+
+**Understand Your Business Operations**
+
+Description:
+
+"Use dashboards and reports to review sales activity, payment information, inventory levels, and operational costs."
+
+Visual reference:
+- Dashboard screenshot.
+- Reports and Analytics screenshot.
+- Charts and summary cards.
+
+Do not describe this as formal double-entry accounting or predictive AI analytics.
+
+---
+
+## 4. Visual Design
+
+Create a visually engaging workflow rather than presenting five identical cards.
+
+Recommended design:
+
+- A horizontal connected workflow on desktop.
+- Five clearly numbered stages.
+- A visual connector between stages.
+- Each stage includes a title, short description, and relevant screenshot or interface crop.
+- Use alternating image and text placement where appropriate.
+- On mobile, transform the workflow into a vertical sequence.
+
+Use the established SAGA design system.
+
+### Brand colors
+
+- Deep Teal: `#102A2A`
+- Primary Teal: `#0F766E`
+- Mint Accent: `#2DD4BF`
+- Soft Mint: `#F0FDFA`
+- White: `#FFFFFF`
+- Page Background: `#F6FAF9`
+- Primary Text: `#102A2A`
+- Secondary Text: `#526565`
+- Border: `#DCE8E5`
+
+Typography: Inter.
+
+Maintain:
+- Enterprise SaaS appearance.
+- Generous whitespace.
+- Consistent spacing.
+- Restrained shadows.
+- Clean borders.
+- Consistent rounded corners.
+- Clear typography hierarchy.
+
+---
+
+## 5. Screenshot Usage
+
+Use existing generated application screenshots wherever possible.
+
+Prioritize:
+
+1. Products & Inventory.
+2. Customers & Suppliers.
+3. Sales & Receipts.
+4. Packaging Management.
+5. Delivery Management.
+6. Dashboard.
+7. Reports & Analytics.
+
+Requirements:
+
+- Reuse existing assets.
+- Do not generate duplicate screenshots.
+- Do not use unrelated images.
+- Preserve screenshot aspect ratios.
+- Use appropriate responsive image behavior.
+- Avoid stretching or cropping important interface content.
+- Add meaningful alt text.
+- Lazy-load images where appropriate.
+
+If a suitable screenshot is unavailable, use a clean CSS-based interface illustration rather than inventing a screenshot.
+
+---
+
+## 6. Workflow Connection
+
+Make the relationship between the five stages visually understandable.
+
+The intended conceptual sequence is:
+
+Product Catalog → Customer and Supplier Records → Sales and Payments → Packaging and Delivery → Business Reports
+
+This is an explanatory overview, not a claim that every business transaction must follow a rigid five-step sequence.
+
+Use visual connectors and numbering to guide visitors through the stages.
+
+Avoid unnecessary animation.
+
+---
+
+## 7. Closing CTA
+
+At the end of the section, include a short conversion-oriented message.
+
+Heading:
+
+**Bring Your Daily Operations Together.**
+
+Description:
+
+"Discover how SAGA Inventory can help your team manage essential business activities through one organized platform."
+
+CTA:
+
+`Explore the Interactive Demo`
+
+Link to:
+
+`#demo`
+
+Secondary CTA:
+
+`Request a Demo`
+
+Link to the existing contact or demo-request destination if already implemented. If that destination does not exist yet, do not create a broken link; use the available navigation destination or defer the CTA connection until Task 10.
+
+---
+
+## 8. Responsive Design
+
+Desktop:
+- Connected horizontal workflow.
+- Large, readable screenshots.
+- Balanced image and text layouts.
+
+Tablet:
+- Adapt the connected sequence to available width.
+- Maintain readable text and visuals.
+
+Mobile:
+- Vertical workflow.
+- Clear numbered stages.
+- Images scale within the viewport.
+- No horizontal overflow.
+- Comfortable spacing between stages.
+
+Test common viewport widths.
+
+---
+
+## 9. Accessibility
+
+- Use semantic section and heading structure.
+- Maintain logical heading order.
+- Add meaningful image alt text.
+- Ensure sufficient color contrast.
+- Do not communicate workflow stages through color alone.
+- Ensure CTA links are keyboard accessible.
+- Respect reduced-motion preferences.
+
+---
+
+## 10. SEO
+
+Use natural language and avoid keyword stuffing.
+
+Relevant search concepts may include:
+
+- How inventory management software works.
+- Business inventory management workflow.
+- Sales and inventory management.
+- Stock and delivery management.
+- Business operations software.
+
+Ensure the section supports the overall page's existing SEO structure without creating duplicate page titles or meta descriptions.
+
+---
+
+## 11. Vercel Production Readiness — Mandatory
+
+### Asset Handling
+- Use production-safe asset paths.
+- No local absolute filesystem paths.
+- Ensure screenshot assets are included in the production build.
+- Avoid broken image references.
+
+### Framework Compatibility
+- Preserve the existing framework and configuration.
+- Avoid unnecessary dependencies.
+- Ensure browser-only APIs are not accessed during server rendering if SSR is used.
+
+### Performance
+- Lazy-load below-the-fold images.
+- Avoid oversized assets.
+- Avoid unnecessary animation libraries.
+- Prevent layout shifts by defining image dimensions or aspect ratios.
+
+### Deployment Safety
+- Preserve existing Vercel configuration.
+- Do not create a new Vercel project.
+- Do not deploy without authorization.
+- Do not modify the production SAGA Inventory application.
+
+---
+
+## 12. Restrictions
+
+- Do not modify Tasks 01–07 unnecessarily.
+- Do not connect to production APIs or databases.
+- Do not invent product capabilities.
+- Do not claim GPS tracking or route optimization.
+- Do not claim predictive AI forecasting.
+- Do not claim formal accounting capabilities.
+- Do not build the User Roles section.
+- Do not build the Contact section.
+- Do not proceed to Task 09.
+
+---
+
+## 13. Verification
+
+After implementation:
+
+1. Verify all five workflow stages.
+2. Verify stage numbering and visual sequence.
+3. Check screenshot accuracy and asset paths.
+4. Test all CTA links.
+5. Test desktop, tablet, and mobile layouts.
+6. Check for horizontal overflow.
+7. Verify heading hierarchy and accessibility.
+8. Check image loading and layout stability.
+9. Run linting if configured.
+10. Run TypeScript checks if configured.
+11. Run the production build.
+12. Confirm Vercel compatibility.
+
+---
+
+## 14. Acceptance Criteria
+
+Task 08 is complete only when:
+
+1. The How It Works section is implemented.
+2. All five workflow stages are explained.
+3. The visual sequence is understandable.
+4. Existing screenshots are reused appropriately.
+5. The section matches the established design system.
+6. Responsive layouts work correctly.
+7. CTA links work.
+8. No unsupported product capabilities are claimed.
+9. Previous sections remain functional.
+10. The production build succeeds.
+11. Vercel compatibility is maintained.
+
+---
+
+## 15. Final Report
+
+Provide:
+
+- Section structure.
+- Workflow stages implemented.
+- Screenshot assets reused.
+- Components created or modified.
+- Responsive testing results.
+- Accessibility checks.
+- CTA link destinations.
+- Dependencies added or removed.
+- Local production build result.
+- Vercel compatibility findings.
+- Outstanding issues.
+
+**Stop after Task 08. Do not start Task 09. Wait for the next task instruction.**

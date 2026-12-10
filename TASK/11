@@ -1,0 +1,504 @@
+# TASK 11 — FINAL POLISH & SEO
+
+## Objective
+
+Perform a comprehensive quality, design, content, SEO, accessibility, and performance refinement of the SAGA Inventory marketing website.
+
+The goal is to bring all previously completed sections together into one cohesive, professional enterprise SaaS website.
+
+This task is for refinement and optimization, not a complete redesign.
+
+**All changes must be Vercel production-ready.**
+
+---
+
+## 1. Initial Inspection
+
+Before making changes:
+
+1. Read AGENTS.md and all relevant project documentation.
+2. Inspect completed Tasks 01–10.
+3. Review the complete homepage from top to bottom.
+4. Inspect all reusable components.
+5. Review DESIGN.md.
+6. Review CONTENT_GUIDELINES.md.
+7. Review PRODUCT_REFERENCE.md.
+8. Inspect existing screenshots and other assets.
+9. Inspect package.json and the build configuration.
+10. Review the current Vercel configuration.
+
+Create an internal checklist of issues before making modifications.
+
+Do not remove working features simply to simplify implementation.
+
+---
+
+## 2. Website-Wide Design Consistency
+
+Review the entire website and ensure consistent use of the established design system.
+
+### Brand Colors
+
+- Deep Teal: `#102A2A`
+- Primary Teal: `#0F766E`
+- Mint Accent: `#2DD4BF`
+- Soft Mint: `#F0FDFA`
+- White: `#FFFFFF`
+- Page Background: `#F6FAF9`
+- Primary Text: `#102A2A`
+- Secondary Text: `#526565`
+- Border: `#DCE8E5`
+
+Typography: Inter.
+
+Check consistency of:
+
+- Heading sizes.
+- Body text.
+- Line heights.
+- Font weights.
+- Section spacing.
+- Container widths.
+- Button styles.
+- Input styles.
+- Card radius.
+- Border colors.
+- Shadows.
+- Icons.
+- Navigation states.
+- Hover and focus states.
+
+Remove inconsistent styling and unnecessary visual decoration.
+
+Do not introduce new brand colors without a documented reason.
+
+---
+
+## 3. Homepage Content Audit
+
+Review every section:
+
+1. Navigation and Hero.
+2. Product Overview.
+3. Features and Modules.
+4. Application Screenshots.
+5. Interactive Product Demo.
+6. How SAGA Works.
+7. User Roles and Access.
+8. Demo Request and Contact.
+
+Check for:
+
+- Repeated descriptions.
+- Unnecessary wording.
+- Inconsistent terminology.
+- Unsupported product claims.
+- Incorrect module descriptions.
+- Broken links.
+- Missing images.
+- Inconsistent CTAs.
+- Spelling and grammar errors.
+- Placeholder content.
+
+Preserve accurate product information.
+
+Do not invent customers, testimonials, partnerships, statistics, awards, certifications, or business claims.
+
+Ensure the website consistently presents SAGA Inventory as an inventory and business operations platform.
+
+---
+
+## 4. Navigation and Footer
+
+Review the navigation.
+
+Verify these destinations:
+
+- Overview → `#overview`
+- Features → `#features`
+- Screenshots → `#screenshots`
+- Interactive Demo → `#demo`
+- How It Works → `#how-it-works`
+- User Roles → `#user-roles`
+- Contact → `#contact`
+
+The navigation may use a compact subset of these links if that better supports the design.
+
+Requirements:
+
+- Sticky navigation works correctly.
+- Active states are visually consistent.
+- Mobile navigation works.
+- All links point to existing destinations.
+- Request a Demo points to `#contact`.
+- Smooth scrolling does not hide section headings behind the sticky header.
+- Keyboard navigation works.
+
+### Footer
+
+Build a polished footer if one does not already exist.
+
+Include:
+
+- SAGA Inventory logo.
+- Short product description.
+- Relevant section links.
+- Verified contact information, if available.
+- Copyright notice.
+
+Do not invent:
+- Company legal name.
+- Office address.
+- Phone number.
+- Email address.
+- Social media accounts.
+- Privacy policy URL.
+- Terms and conditions URL.
+
+If verified legal or policy pages do not exist, do not create misleading links to nonexistent destinations.
+
+Use the current year dynamically if supported by the existing framework.
+
+---
+
+## 5. SEO Metadata
+
+Review and optimize the page's SEO metadata.
+
+Suggested page title:
+
+**SAGA Inventory | Inventory & Business Management Software**
+
+Suggested meta description:
+
+"Manage products, inventory, customers, sales, packaging, deliveries, and business operations with SAGA Inventory."
+
+Requirements:
+
+- One clear page title.
+- One meaningful meta description.
+- Canonical URL only if the production domain is verified.
+- Correct language declaration.
+- Appropriate robots directives.
+- Open Graph title.
+- Open Graph description.
+- Open Graph image using an existing suitable asset.
+- Social sharing metadata.
+- Favicon using the supplied brand asset if available.
+
+Do not invent a production domain or canonical URL.
+
+---
+
+## 6. Structured Data
+
+Evaluate whether structured data is appropriate.
+
+If the necessary information is verified, implement relevant Schema.org markup such as:
+
+- SoftwareApplication.
+- Organization, only if the legal/business identity is verified.
+
+Use only accurate information.
+
+Do not invent:
+- Application pricing.
+- Aggregate ratings.
+- Reviews.
+- Company addresses.
+- Customer counts.
+- Software ratings.
+- Unsupported application features.
+
+Validate that structured data is valid JSON-LD.
+
+If information is unavailable, omit the corresponding properties rather than guessing.
+
+---
+
+## 7. Image and Asset Optimization
+
+Review all image assets.
+
+Requirements:
+
+- Use existing generated screenshots.
+- Avoid duplicate assets.
+- Use descriptive filenames where practical.
+- Add meaningful alt text.
+- Preserve screenshot aspect ratios.
+- Use lazy loading below the fold.
+- Prioritize the hero's main visual if appropriate.
+- Prevent layout shifts by specifying dimensions or aspect ratios.
+- Use modern image formats where supported.
+- Avoid oversized image downloads.
+- Verify every image path.
+
+Do not replace existing screenshots with unrelated stock imagery.
+
+---
+
+## 8. Performance Optimization
+
+Review the complete website for performance issues.
+
+Check:
+
+- Bundle size.
+- Unnecessary dependencies.
+- Unused components.
+- Unused CSS.
+- Excessive JavaScript.
+- Large images.
+- Layout shifts.
+- Rendering bottlenecks.
+- Unnecessary animations.
+- Repeated network requests.
+- Unnecessary client-side rendering.
+
+Optimization rules:
+
+- Do not remove functional features.
+- Do not introduce complex dependencies for minor improvements.
+- Lazy-load appropriate assets.
+- Avoid loading every gallery image immediately.
+- Avoid unnecessary animation libraries.
+- Keep the interactive demo lightweight.
+
+Where available, use Lighthouse or equivalent tools to assess:
+
+- Performance.
+- Accessibility.
+- Best Practices.
+- SEO.
+
+Record actual results rather than inventing scores.
+
+---
+
+## 9. Accessibility Audit
+
+Review the entire website.
+
+Check:
+
+- Semantic HTML.
+- Heading hierarchy.
+- Navigation landmarks.
+- Form labels.
+- Button names.
+- Image alt text.
+- Keyboard accessibility.
+- Visible focus indicators.
+- Color contrast.
+- Dialog accessibility.
+- Table accessibility.
+- Mobile navigation accessibility.
+- Reduced-motion support.
+
+Fix meaningful accessibility issues without unnecessarily changing the design.
+
+Target WCAG 2.2 AA where practical.
+
+Do not claim formal accessibility certification.
+
+---
+
+## 10. Responsive Design Audit
+
+Test the entire homepage at representative viewport widths:
+
+- 1440px desktop.
+- 1280px desktop.
+- 1024px tablet landscape.
+- 768px tablet.
+- 390px mobile.
+- 360px small mobile.
+
+Check:
+
+- No page-level horizontal overflow.
+- No overlapping content.
+- No clipped headings.
+- No broken navigation.
+- No compressed screenshots.
+- No inaccessible controls.
+- No unreadable tables.
+- No overflowing demo interface.
+- No broken form layouts.
+- Appropriate spacing at every viewport.
+
+Fix responsive issues without introducing unnecessary layout complexity.
+
+---
+
+## 11. Conversion and User Experience Audit
+
+Review the website as a first-time prospective customer.
+
+Check whether visitors can quickly understand:
+
+1. What SAGA Inventory is.
+2. What business problems it helps organize.
+3. Which modules are available.
+4. How the platform works.
+5. Which team roles can use it.
+6. How to explore the demo.
+7. How to request a demonstration.
+
+Ensure the primary conversion path is clear:
+
+Hero → Product Information → Features → Screenshots → Interactive Demo → How It Works → User Roles → Contact.
+
+Do not add intrusive popups or unnecessary marketing gimmicks.
+
+---
+
+## 12. Technical Quality
+
+Review:
+
+- TypeScript errors.
+- React warnings.
+- Console errors.
+- Broken imports.
+- Unused imports.
+- Duplicate components.
+- Broken links.
+- Missing assets.
+- Invalid HTML.
+- Incorrect route behavior.
+- Form behavior.
+- Demo interactions.
+- Responsive menu behavior.
+
+Remove dead code only when it is safe and clearly unused.
+
+Preserve existing project conventions.
+
+Do not introduce unnecessary architectural changes.
+
+---
+
+## 13. Vercel Production Readiness — Mandatory
+
+Perform a production-readiness review.
+
+### Build
+- Run the production build.
+- Resolve build errors.
+- Check TypeScript compilation if configured.
+- Check linting if configured.
+
+### Asset Paths
+- Ensure all assets resolve in production.
+- Remove local absolute filesystem paths.
+- Verify static assets are included in the build.
+
+### Environment Variables
+- Check that no secrets are committed.
+- Check that private environment variables are not exposed to the browser.
+- Do not invent missing environment variables.
+
+### Runtime
+- Check for SSR incompatibilities if applicable.
+- Avoid browser API access during server rendering.
+- Ensure the homepage and all implemented routes load correctly.
+
+### Configuration
+- Preserve the existing Vercel configuration.
+- Do not change framework settings without justification.
+- Do not create another Vercel project.
+
+### Deployment Safety
+- Do not deploy without authorization.
+- Do not modify the production SAGA Inventory application.
+- Do not connect marketing pages to production operational services.
+
+---
+
+## 14. Restrictions
+
+- Do not redesign the entire website.
+- Do not remove completed sections.
+- Do not invent company information.
+- Do not invent customer testimonials.
+- Do not invent product statistics.
+- Do not invent certifications.
+- Do not invent pricing.
+- Do not introduce unsupported product capabilities.
+- Do not connect to the production application.
+- Do not add unnecessary backend services.
+- Do not start deployment.
+- Do not proceed to Task 12.
+
+---
+
+## 15. Final Verification
+
+After refinement:
+
+1. Review the homepage from top to bottom.
+2. Verify every navigation destination.
+3. Test every CTA.
+4. Test the interactive demo.
+5. Test the contact form behavior.
+6. Verify all screenshots and image paths.
+7. Test desktop layouts.
+8. Test tablet layouts.
+9. Test mobile layouts.
+10. Check browser console errors.
+11. Check accessibility issues.
+12. Validate SEO metadata.
+13. Validate structured data if implemented.
+14. Run linting if configured.
+15. Run TypeScript checks if configured.
+16. Run the production build.
+17. Review Vercel compatibility.
+
+---
+
+## 16. Acceptance Criteria
+
+Task 11 is complete only when:
+
+1. All existing sections remain functional.
+2. Design consistency is improved.
+3. Content is accurate and polished.
+4. Navigation and footer work.
+5. SEO metadata is implemented.
+6. Structured data is accurate if used.
+7. Images are optimized.
+8. Performance issues are addressed.
+9. Accessibility issues are addressed.
+10. Responsive layouts are verified.
+11. All important interactions work.
+12. No unsupported claims remain.
+13. No production credentials are exposed.
+14. The production build succeeds.
+15. Vercel compatibility is maintained.
+
+---
+
+## 17. Final Report
+
+Provide:
+
+- Design inconsistencies fixed.
+- Content corrections.
+- Navigation and footer updates.
+- SEO metadata implemented.
+- Structured data implemented or omitted, with reason.
+- Image optimization changes.
+- Performance improvements.
+- Actual Lighthouse results, if available.
+- Accessibility issues fixed.
+- Responsive testing results.
+- Technical issues resolved.
+- Files created or modified.
+- Dependencies added or removed.
+- Production build result.
+- Vercel production-readiness findings.
+- Remaining known issues.
+
+**Stop after Task 11. Do not start Task 12. Wait for the next task instruction.**

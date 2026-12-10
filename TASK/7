@@ -1,0 +1,439 @@
+# TASK 07 — INTERACTIVE PRODUCT DEMO
+
+## Objective
+
+Build an interactive product demonstration section for the SAGA Inventory marketing website.
+
+Visitors should be able to experience selected inventory-management workflows directly on the website without creating an account or accessing the production application.
+
+**This must be a frontend-only demonstration using synthetic sample data.**
+
+All implementation must be Vercel production-ready.
+
+---
+
+## 1. Initial Inspection
+
+Before implementation:
+
+1. Read AGENTS.md and relevant project documentation.
+2. Inspect completed Tasks 01–06.
+3. Review the existing component structure and design system.
+4. Review the documented SAGA Inventory capabilities.
+5. Inspect the existing screenshot gallery and available screenshots.
+6. Check the existing framework, dependencies, and Vercel configuration.
+
+Preserve all previous work.
+
+Do not rebuild completed sections.
+
+---
+
+## 2. Demo Section Placement
+
+Place the interactive demo after the screenshot gallery.
+
+Use section ID:
+
+`demo`
+
+Heading:
+
+**Experience SAGA Inventory in Action**
+
+Supporting description:
+
+"Explore how SAGA Inventory organizes everyday business operations through a guided, interactive product experience."
+
+Add a small label:
+
+`INTERACTIVE PRODUCT PREVIEW`
+
+Include a clear disclosure:
+
+"This demonstration uses sample data and does not connect to a live SAGA Inventory account."
+
+---
+
+## 3. Demo Architecture
+
+Build a self-contained frontend demonstration.
+
+Requirements:
+
+- Use local synthetic data.
+- Keep demonstration data separate from real application data.
+- No production API requests.
+- No production Supabase connection.
+- No authentication.
+- No database.
+- No external write operations.
+- No real customer information.
+- No real financial transactions.
+
+Use the existing framework and project conventions.
+
+Organize demo components and sample data cleanly so they can be maintained independently.
+
+---
+
+## 4. Demo Interface
+
+Create an application-style preview inspired by the SAGA Inventory interface.
+
+Use the established palette:
+
+- Deep Teal: `#102A2A`
+- Primary Teal: `#0F766E`
+- Mint Accent: `#2DD4BF`
+- Soft Mint: `#F0FDFA`
+- White: `#FFFFFF`
+- Page Background: `#F6FAF9`
+- Primary Text: `#102A2A`
+- Secondary Text: `#526565`
+- Border: `#DCE8E5`
+
+Typography: Inter.
+
+The demo interface should contain:
+
+- Compact sidebar navigation.
+- Top header.
+- Main content area.
+- Sample business information.
+- Consistent tables and cards.
+- Clear active navigation states.
+
+The demonstration must look like a product preview, not a second marketing homepage.
+
+Do not copy the entire production application's implementation.
+
+---
+
+## 5. Demo Navigation
+
+Provide a limited set of navigable demo modules:
+
+1. Dashboard
+2. Products
+3. Customers
+4. Sales
+5. Deliveries
+
+The navigation must work.
+
+When visitors select a module, its corresponding sample content should appear without a page reload.
+
+Do not display modules that have not been implemented.
+
+---
+
+## 6. Dashboard Demo
+
+Create a sample dashboard with clearly fictional data.
+
+Include:
+
+- Total Products
+- Total Customers
+- Sales Summary
+- Outstanding Payments
+- Low Stock Overview
+- Recent Sales
+
+Use illustrative sample values.
+
+Include a visible label:
+
+`DEMO DATA`
+
+Do not imply that the values represent real SAGA customers or actual business performance.
+
+---
+
+## 7. Products Demo
+
+Create a sample product table.
+
+Suggested columns:
+
+- Product
+- Category
+- SKU
+- Stock
+- Unit Price
+- Status
+
+Include several fictional products.
+
+Implement these interactions:
+
+- Search products.
+- Filter by category.
+- View product details.
+- Show stock status.
+
+All data must remain local to the demonstration.
+
+Do not implement actual stock adjustments or production inventory operations.
+
+---
+
+## 8. Customers Demo
+
+Create a fictional customer list.
+
+Suggested columns:
+
+- Customer Name
+- Contact
+- Total Orders
+- Outstanding Balance
+- Status
+
+Implement:
+
+- Search customers.
+- View a customer's sample details.
+- Display sample outstanding balances.
+
+All names, contact details, and balances must be fictional.
+
+Do not use actual customer records.
+
+---
+
+## 9. Sales Demo
+
+Create a sample sales table.
+
+Suggested columns:
+
+- Invoice
+- Customer
+- Date
+- Total
+- Payment Status
+
+Implement:
+
+- Search sales records.
+- Filter by payment status.
+- View a sample receipt or transaction detail.
+
+All transactions must be synthetic.
+
+Do not process payments or generate real invoices.
+
+---
+
+## 10. Deliveries Demo
+
+Create a sample delivery list.
+
+Suggested columns:
+
+- Order Reference
+- Customer
+- Assigned Rider
+- Delivery Status
+
+Implement:
+
+- Search deliveries.
+- Filter by status.
+- View delivery details.
+
+Use fictional riders and customers.
+
+Do not claim to provide live GPS tracking, route optimization, or real-time location services.
+
+---
+
+## 11. Guided Demo Experience
+
+Provide a short introductory message explaining how to explore the demo.
+
+Visitors should be able to move between the five modules using the sidebar or navigation controls.
+
+Include a reset option if visitors modify any local demo state.
+
+Ensure the experience remains understandable without a tutorial.
+
+Do not introduce unnecessary onboarding steps.
+
+---
+
+## 12. Interaction Requirements
+
+Implement only meaningful interactions.
+
+Examples:
+
+- Sidebar navigation.
+- Search.
+- Filtering.
+- Detail dialogs.
+- Sample receipt preview.
+- Reset demo.
+
+Every visible interactive control must work.
+
+Do not include decorative buttons that suggest functionality but do nothing.
+
+Do not implement real CRUD operations.
+
+If a demo interaction changes data, it must only change local demonstration state and should reset safely.
+
+---
+
+## 13. Responsive Design
+
+Desktop:
+- Application-style sidebar.
+- Spacious content area.
+- Readable data tables.
+- Clear dashboard hierarchy.
+
+Tablet:
+- Compact navigation.
+- Responsive content layout.
+- Avoid compressed tables.
+
+Mobile:
+- Collapsible navigation or a compact module selector.
+- Horizontally scrollable tables where necessary.
+- Readable text and controls.
+- No horizontal overflow on the overall page.
+
+The demo must remain usable on mobile devices.
+
+---
+
+## 14. Performance and Accessibility
+
+- Avoid unnecessary dependencies.
+- Keep demo data lightweight.
+- Use reusable components.
+- Use semantic HTML.
+- Add accessible labels.
+- Ensure keyboard navigation.
+- Provide visible focus states.
+- Respect reduced-motion preferences.
+- Avoid unnecessary animations.
+- Ensure dialogs can be closed using Escape.
+- Manage focus appropriately when dialogs open and close.
+
+---
+
+## 15. Vercel Production Readiness — Mandatory
+
+### Static Frontend
+- Demo must work as a frontend-only feature.
+- No backend deployment is required.
+- No production API integration.
+- No production database access.
+
+### Build Compatibility
+- Preserve the existing framework and build configuration.
+- Ensure all components compile correctly.
+- Avoid browser-only APIs during server rendering if SSR is used.
+- Ensure demo assets resolve correctly after production build.
+
+### Security
+- Never expose production environment variables.
+- Do not include production credentials.
+- Do not connect to production Supabase.
+- Do not store real personal or financial information.
+
+### Performance
+- Avoid oversized dependencies.
+- Avoid unnecessary client-side processing.
+- Ensure the demo does not significantly slow down the marketing homepage.
+
+### Deployment
+- Preserve the existing Vercel configuration.
+- Do not create another Vercel project.
+- Do not deploy without authorization.
+
+---
+
+## 16. Restrictions
+
+- Do not modify the production SAGA Inventory application.
+- Do not connect to its database or APIs.
+- Do not create authentication.
+- Do not create backend functionality.
+- Do not process real sales or payments.
+- Do not use real customer information.
+- Do not claim unsupported features.
+- Do not implement GPS tracking or route optimization.
+- Do not build the How It Works section.
+- Do not build the User Roles section.
+- Do not build the Contact section.
+- Do not proceed to Task 08.
+
+---
+
+## 17. Verification
+
+After implementation:
+
+1. Start the local development server.
+2. Verify all five demo modules.
+3. Test sidebar navigation.
+4. Test product search and filtering.
+5. Test customer search and detail views.
+6. Test sales filtering and receipt preview.
+7. Test delivery search and filtering.
+8. Test demo reset behavior.
+9. Confirm all displayed data is synthetic.
+10. Verify there are no production API or database requests.
+11. Test desktop, tablet, and mobile layouts.
+12. Check keyboard navigation and dialogs.
+13. Run linting if configured.
+14. Run TypeScript checks if configured.
+15. Run the production build.
+16. Confirm Vercel compatibility.
+
+---
+
+## 18. Acceptance Criteria
+
+Task 07 is complete only when:
+
+1. Interactive demo section exists.
+2. Demo uses synthetic local data.
+3. Five demo modules are navigable.
+4. Search and filtering work.
+5. Detail views work.
+6. Sample receipt preview works.
+7. Reset functionality works where applicable.
+8. Responsive behavior is verified.
+9. Accessibility requirements are addressed.
+10. No production system is connected.
+11. Previous website sections remain functional.
+12. Production build succeeds.
+13. Vercel compatibility is maintained.
+
+---
+
+## 19. Final Report
+
+Provide:
+
+- Demo architecture.
+- Modules implemented.
+- Interactions implemented.
+- Sample data structure.
+- Confirmation that all data is synthetic.
+- Confirmation that no production systems are connected.
+- Responsive testing results.
+- Accessibility checks.
+- Files created or modified.
+- Dependencies added or removed.
+- Local production build result.
+- Vercel compatibility findings.
+- Outstanding issues.
+
+**Stop after Task 07. Do not start Task 08. Wait for the next task instruction.**

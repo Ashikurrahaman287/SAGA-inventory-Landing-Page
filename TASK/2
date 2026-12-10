@@ -1,0 +1,303 @@
+# TASK 02 — BRAND IDENTITY & DESIGN SYSTEM
+
+## Objective
+
+Establish the complete visual identity and reusable design system for the SAGA Inventory public marketing website.
+
+The goal is to create a consistent, professional, enterprise-grade visual foundation that will be reused across every page section.
+
+Do not build the actual marketing website sections in this task.
+
+---
+
+## 1. Initial Inspection
+
+Before making changes:
+
+1. Read AGENTS.md and the project documentation.
+2. Inspect the current project structure and existing components.
+3. Review the official SAGA logo and available brand assets.
+4. Inspect the temporary homepage created in Task 01.
+5. Review the 12 generated SAGA Inventory application screenshots if they are available in the repository.
+6. Identify the existing font setup, styling framework, and design tokens.
+
+Preserve working configurations from Task 01.
+
+Do not recreate the project foundation.
+
+---
+
+## 2. Brand Direction
+
+Establish the visual identity around the following direction:
+
+**Brand:** SAGA Inventory
+
+**Product Category:** Inventory & Business Operations Management Software
+
+**Visual Positioning:** Modern, reliable, organized, professional, and business-focused.
+
+**Design Style:**
+- Enterprise SaaS.
+- Clean and modern.
+- Light interface.
+- Strong visual hierarchy.
+- Generous whitespace.
+- Subtle depth and borders.
+- Professional data visualization.
+- Consistent rounded cards and controls.
+
+Avoid:
+- Excessive gradients.
+- Overly playful illustrations.
+- Unnecessary glassmorphism.
+- Excessive animations.
+- Generic AI-generated SaaS appearance.
+- Visually inconsistent components.
+
+---
+
+## 3. Primary Color System
+
+Use the established SAGA Midnight & Teal palette.
+
+Create reusable CSS variables or equivalent design tokens.
+
+| Token | Color | Usage |
+|---|---|---|
+| Deep Teal | #102A2A | Dark brand surfaces and strong emphasis |
+| Primary Teal | #0F766E | Primary buttons, links, and highlights |
+| Mint Accent | #2DD4BF | Decorative accents and visual highlights |
+| Soft Mint | #F0FDFA | Highlight backgrounds |
+| White | #FFFFFF | Cards and clean surfaces |
+| Page Background | #F6FAF9 | Main website background |
+| Primary Text | #102A2A | Main headings and text |
+| Secondary Text | #526565 | Supporting text |
+| Border | #DCE8E5 | Borders and dividers |
+| Success | #15803D | Positive status |
+| Warning | #B45309 | Warning status |
+| Danger | #B91C1C | Error and critical status |
+| Information | #2563EB | Informational highlights |
+
+Do not introduce a competing primary color palette.
+
+Additional neutral shades may be created only when necessary for accessible contrast.
+
+---
+
+## 4. Typography System
+
+Use **Inter** as the primary font.
+
+Implement a consistent typography scale for:
+
+- Display headings.
+- Section headings.
+- Subheadings.
+- Body text.
+- Supporting text.
+- Labels.
+- Buttons.
+- Navigation.
+- Captions.
+
+Typography should feel modern, clear, and enterprise-grade.
+
+Requirements:
+- Strong but restrained heading weights.
+- Comfortable body line-height.
+- Clear contrast between headings and descriptions.
+- Responsive font sizes.
+- Avoid excessive letter spacing.
+
+Load fonts efficiently and use a suitable fallback stack.
+
+---
+
+## 5. Layout & Spacing System
+
+Establish reusable layout rules.
+
+Requirements:
+
+- Consistent centered content container.
+- Maximum content width suitable for desktop screens.
+- Responsive horizontal padding.
+- Consistent section spacing.
+- Consistent grid gaps.
+- Predictable vertical rhythm.
+- Proper mobile spacing.
+
+Use a spacing scale rather than arbitrary values throughout the codebase.
+
+Create reusable container and section layout utilities where appropriate.
+
+---
+
+## 6. Component Design Tokens
+
+Define reusable visual standards for:
+
+### Buttons
+- Primary button.
+- Secondary button.
+- Outline button.
+- Text button.
+- Hover, focus, active, and disabled states.
+
+### Cards
+- White surface.
+- Subtle border.
+- Consistent corner radius.
+- Restrained shadow.
+- Consistent internal padding.
+
+### Form Controls
+- Inputs.
+- Select fields.
+- Textareas.
+- Focus states.
+- Error states.
+
+### Badges
+- Success.
+- Warning.
+- Danger.
+- Neutral.
+- Information.
+
+### Links
+- Primary link.
+- Muted link.
+- Hover state.
+
+### Icons
+- Use one consistent icon library if one is already installed.
+- Otherwise select a lightweight icon library only if genuinely needed.
+- Keep icon sizes and stroke weights consistent.
+
+Do not add unnecessary dependencies.
+
+---
+
+## 7. Application Screenshot Presentation Rules
+
+The 12 generated application screenshots will be important marketing assets.
+
+Establish reusable presentation rules for them.
+
+Requirements:
+
+- Maintain original screenshot aspect ratios.
+- Avoid stretching or distorting screenshots.
+- Use clean rounded frames.
+- Use subtle borders and shadows.
+- Support responsive image sizing.
+- Ensure screenshots remain readable.
+- Allow desktop and mobile presentation without cropping important application content.
+
+Prepare reusable screenshot presentation styles or a component if appropriate.
+
+Do not build the screenshot gallery yet.
+
+Do not modify the original screenshots.
+
+---
+
+## 8. Responsive Design Foundation
+
+Define responsive breakpoints suitable for:
+
+- Large desktop.
+- Desktop.
+- Tablet.
+- Mobile.
+
+Establish consistent rules for:
+- Content container width.
+- Typography scaling.
+- Grid columns.
+- Section spacing.
+- Button sizing.
+- Navigation behavior.
+
+The design system must support a fully responsive marketing website.
+
+Do not build the actual responsive navigation in this task.
+
+---
+
+## 9. Accessibility
+
+Establish basic accessibility standards:
+
+- Sufficient text contrast.
+- Visible keyboard focus.
+- Consistent interactive states.
+- Semantic typography conventions.
+- Accessible button and input styles.
+- Respect reduced-motion preferences for future animations.
+
+Do not rely on color alone to communicate status.
+
+---
+
+## 10. Implementation Rules
+
+- Follow the framework and styling approach established in Task 01.
+- Keep tokens centralized.
+- Prefer reusable styles over duplicated CSS.
+- Avoid unnecessary component abstractions.
+- Avoid introducing large UI libraries.
+- Do not modify production application resources.
+- Do not connect to Supabase or other production services.
+- Do not build website sections yet.
+
+---
+
+## 11. Verification
+
+After implementation:
+
+1. Run the development server.
+2. Confirm the temporary homepage still works.
+3. Inspect the design tokens and typography.
+4. Verify button, card, form, and badge styles if implemented.
+5. Check responsive behavior.
+6. Run the production build.
+7. Resolve errors introduced by this task.
+
+---
+
+## 12. Acceptance Criteria
+
+Task 02 is complete only when:
+
+1. The SAGA Midnight & Teal design system is implemented.
+2. Colors are centralized and reusable.
+3. Inter typography is configured.
+4. Layout and spacing rules are established.
+5. Reusable component styles are available.
+6. Screenshot presentation styles are prepared.
+7. Responsive design foundations are established.
+8. Accessibility basics are addressed.
+9. The temporary homepage remains functional.
+10. Production build succeeds.
+
+---
+
+## 13. Final Report
+
+Provide:
+
+- Design tokens created.
+- Typography implementation.
+- Global styles updated.
+- Components or utilities created.
+- Responsive breakpoints.
+- Accessibility considerations.
+- Files modified or created.
+- Build verification.
+- Any remaining design limitations.
+
+**Stop after Task 02. Do not start Task 03. Wait for the next instruction.**

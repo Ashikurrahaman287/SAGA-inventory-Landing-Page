@@ -1,0 +1,307 @@
+# TASK 03 — NAVIGATION & HERO SECTION
+
+## Objective
+
+Build the public-facing website navigation and homepage hero section for SAGA Inventory.
+
+The result should immediately communicate what SAGA Inventory does, establish credibility, and encourage visitors to explore the product or request a demonstration.
+
+This is the first actual marketing website section.
+
+---
+
+## 1. Initial Inspection
+
+Before implementation:
+
+1. Read AGENTS.md and all relevant project documentation.
+2. Inspect the completed Tasks 01 and 02.
+3. Review the existing project structure and design tokens.
+4. Inspect the official SAGA logo.
+5. Review the generated Dashboard screenshot if available.
+6. Identify existing reusable components.
+
+Preserve all existing work.
+
+Do not rebuild the foundation or redesign the established design system.
+
+---
+
+## 2. Website Navigation
+
+Create a polished, responsive navigation bar.
+
+### Logo
+
+- Display the official SAGA logo.
+- Use the correct aspect ratio.
+- Do not recreate, distort, or replace the logo.
+- Make the logo clickable and link it to the homepage.
+
+### Navigation Links
+
+Create the following navigation:
+
+- Overview
+- Features
+- How It Works
+- User Roles
+- Contact
+
+Each navigation link should scroll smoothly to its corresponding homepage section.
+
+These sections will be created in later tasks. For now, prepare the correct anchor IDs or compatible navigation targets without inventing incomplete sections.
+
+### Navigation CTA
+
+Add a prominent button:
+
+**Request a Demo**
+
+It should link to the future demo/contact section.
+
+### Navigation Behavior
+
+Desktop:
+- Horizontal navigation.
+- Logo on the left.
+- Navigation links centered or positioned toward the right.
+- Demo CTA at the far right.
+
+Mobile:
+- Compact logo.
+- Accessible menu toggle.
+- Collapsible navigation panel.
+- Clear CTA.
+- Close menu after selecting a navigation link.
+
+Requirements:
+- Sticky navigation.
+- Subtle border or shadow when appropriate.
+- Smooth scrolling.
+- Keyboard-accessible controls.
+- Visible focus states.
+- Proper mobile behavior.
+
+Avoid an oversized navigation bar.
+
+---
+
+## 3. Hero Section Design Direction
+
+Create a premium, modern SaaS hero section.
+
+The hero must look professional and immediately establish SAGA as a business software product.
+
+Use the design system from Task 02.
+
+### Eyebrow Label
+
+Display:
+
+SAGA INVENTORY · BUSINESS MANAGEMENT SOFTWARE
+
+Use small uppercase typography with restrained teal styling.
+
+### Main Headline
+
+Use this exact headline:
+
+**Take Control of Your Inventory. Run Your Business Smarter.**
+
+Use a strong visual hierarchy.
+
+The headline should be the most prominent element in the hero.
+
+### Supporting Description
+
+Use this exact copy:
+
+"Manage products, stock levels, sales, customers, suppliers, packaging, deliveries, and operational expenses — all from one organized platform."
+
+Keep the description readable and avoid excessive line length.
+
+### Primary CTA
+
+**Request a Demo**
+
+Link to the future demo/contact section.
+
+### Secondary CTA
+
+**Explore Features**
+
+Link to the future Features section.
+
+### Supporting Trust Text
+
+Display:
+
+"One platform. Clearer operations. Better visibility."
+
+Keep this supporting text visually secondary.
+
+---
+
+## 4. Hero Visual
+
+The hero must feature the SAGA Inventory software interface.
+
+Use the generated Dashboard application screenshot if it is available in the project.
+
+Requirements:
+
+- Use the actual supplied screenshot asset.
+- Preserve its original proportions.
+- Display it inside a premium browser-window or software-preview frame.
+- Use subtle rounded corners.
+- Add a restrained border and shadow.
+- Keep the screenshot large enough to recognize the dashboard.
+- Avoid excessive decorative overlays.
+
+If the screenshot is missing, create a clean temporary placeholder and report the missing asset. Do not generate a fake software screenshot or invent application data.
+
+### Optional Visual Enhancements
+
+Use subtle decorative elements such as:
+- Soft mint background shapes.
+- Very subtle grid texture.
+- Small teal accent details.
+- Gentle entrance animation.
+
+Keep these effects restrained.
+
+The software screenshot must remain the central visual focus.
+
+Do not add fake live analytics, animated financial numbers, or fabricated real-time notifications.
+
+---
+
+## 5. Layout
+
+Desktop:
+- Strong two-column hero layout or an equivalent composition.
+- Headline and description clearly visible.
+- CTA buttons grouped together.
+- Software screenshot prominently displayed.
+- Generous whitespace.
+
+Tablet:
+- Adapt the layout without compressing the text or screenshot.
+
+Mobile:
+- Stack content vertically.
+- Keep the headline readable.
+- Place CTA buttons within the viewport width.
+- Display the software screenshot below the text.
+- Prevent horizontal overflow.
+
+---
+
+## 6. Visual Consistency
+
+Use the existing design tokens from Task 02.
+
+Do not introduce a new color system.
+
+Maintain:
+- Midnight & Teal identity.
+- Inter typography.
+- Existing button styles.
+- Existing container widths.
+- Consistent spacing.
+- Consistent corner radius.
+- Enterprise SaaS visual language.
+
+The navigation and hero must feel like parts of one cohesive website.
+
+---
+
+## 7. SEO & Semantics
+
+Use:
+- One primary H1.
+- Semantic navigation.
+- Descriptive link labels.
+- Appropriate image alt text.
+- Correct homepage metadata where appropriate.
+
+Suggested page title:
+
+SAGA Inventory | Inventory & Business Operations Management
+
+Suggested meta description:
+
+"Manage inventory, products, sales, customers, suppliers, packaging, deliveries, and operational expenses with SAGA Inventory."
+
+Avoid keyword stuffing.
+
+---
+
+## 8. Restrictions
+
+- Do not build the Features section.
+- Do not build the How It Works section.
+- Do not build the User Roles section.
+- Do not build the Contact section.
+- Do not implement a backend or database.
+- Do not connect to production Supabase.
+- Do not add fake customer testimonials or logos.
+- Do not invent product capabilities.
+- Do not deploy to production.
+- Do not proceed to Task 04.
+
+---
+
+## 9. Verification
+
+After implementation:
+
+1. Run the development server.
+2. Inspect the navigation on desktop.
+3. Test mobile navigation.
+4. Test all navigation anchors.
+5. Verify both CTA destinations.
+6. Confirm the dashboard screenshot loads correctly.
+7. Check responsive behavior.
+8. Check for horizontal overflow.
+9. Run linting and TypeScript checks if configured.
+10. Run the production build.
+
+Resolve issues introduced by this task.
+
+---
+
+## 10. Acceptance Criteria
+
+Task 03 is complete only when:
+
+1. Official SAGA logo appears correctly.
+2. Responsive navigation works.
+3. All required navigation links exist.
+4. Sticky navigation works.
+5. Mobile menu opens and closes correctly.
+6. Hero headline and description match the approved copy.
+7. Both CTA buttons are visible and functional.
+8. Dashboard screenshot is presented correctly if available.
+9. Layout works across desktop, tablet, and mobile.
+10. No production services are connected.
+11. Production build succeeds.
+
+---
+
+## 11. Final Report
+
+Provide:
+
+- Navigation implementation details.
+- Hero layout and components.
+- Screenshot asset used or missing.
+- Mobile navigation behavior.
+- Anchor and CTA verification.
+- Responsive testing results.
+- Files created or modified.
+- Build verification.
+- Any blockers.
+
+**Stop after Task 03. Wait for the next task instruction.**

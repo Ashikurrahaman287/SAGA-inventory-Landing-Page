@@ -1,0 +1,413 @@
+# TASK 09 — USER ROLES & ACCESS
+
+## Objective
+
+Build a professional User Roles & Access section for the SAGA Inventory marketing website.
+
+Explain how different team members can use SAGA Inventory according to their responsibilities and access permissions.
+
+The section should communicate that SAGA Inventory supports organized team operations without suggesting that every user has access to every module.
+
+**All implementation must be Vercel production-ready.**
+
+---
+
+## 1. Initial Inspection
+
+Before implementation:
+
+1. Read AGENTS.md and relevant project documentation.
+2. Inspect completed Tasks 01–08.
+3. Review PRODUCT_REFERENCE.md.
+4. Review CONTENT_GUIDELINES.md.
+5. Inspect the existing design system and homepage structure.
+6. Review available User Management and Settings screenshots.
+
+Preserve completed work.
+
+Do not rebuild previous sections.
+
+---
+
+## 2. Section Placement
+
+Place this section after the How It Works section.
+
+Section ID:
+
+`user-roles`
+
+Eyebrow:
+
+`BUILT FOR YOUR TEAM`
+
+Main heading:
+
+**The Right Access for Every Role.**
+
+Supporting description:
+
+"Give your team the tools they need to manage their responsibilities while keeping administrative controls organized."
+
+---
+
+## 3. Role Presentation
+
+Present the three supported roles:
+
+### Role 01 — Admin
+
+Title:
+
+**Complete Business Control**
+
+Description:
+
+"Admins have access to all major modules and administrative controls, helping them oversee business operations, manage users, and review performance."
+
+Access includes:
+
+- Dashboard and analytics.
+- Product and inventory management.
+- Customer and supplier management.
+- Sales and receipts.
+- Packaging and delivery management.
+- Returns and operational costs.
+- Reports.
+- User management.
+- Roles and permissions.
+- Business settings.
+
+Visual treatment:
+
+- Primary role card.
+- Strong visual emphasis.
+- Admin badge.
+- Dashboard or User Management screenshot.
+
+### Role 02 — Moderator
+
+Title:
+
+**Manage Everyday Operations**
+
+Description:
+
+"Moderators can manage key operational activities, including products, customers, sales, packaging, and delivery workflows, without access to administrative analytics and sensitive settings."
+
+Access includes:
+
+- Product management.
+- Inventory operations.
+- Customer management.
+- Sales operations.
+- Packaging management.
+- Delivery management.
+
+Restrictions:
+
+- No administrative analytics access.
+- No sensitive business settings.
+- No unrestricted user administration.
+
+Visual treatment:
+
+- Operational role card.
+- Moderator badge.
+- Products or Sales screenshot.
+
+### Role 03 — Rider
+
+Title:
+
+**Focus on Assigned Deliveries**
+
+Description:
+
+"Riders have access to their assigned delivery responsibilities, helping them review delivery information and update delivery progress."
+
+Access includes:
+
+- Assigned delivery information.
+- Relevant customer and order details.
+- Delivery status updates within their assigned responsibilities.
+
+Restrictions:
+
+- No unrestricted access to inventory management.
+- No administrative dashboard access.
+- No access to sensitive business settings.
+- No unrestricted customer, sales, or user management.
+
+Visual treatment:
+
+- Delivery-focused role card.
+- Rider badge.
+- Delivery Management screenshot.
+
+Do not invent additional permissions beyond the documented product behavior.
+
+---
+
+## 4. Visual Design
+
+Create three clearly differentiated role cards.
+
+Recommended desktop layout:
+
+- Admin: prominent primary card.
+- Moderator: secondary card.
+- Rider: secondary card.
+
+Alternatively, use three balanced cards if that creates a stronger visual hierarchy.
+
+Each card should include:
+
+1. Role name.
+2. Short role description.
+3. Role-specific icon or illustration.
+4. Access list.
+5. Restrictions where applicable.
+6. Relevant screenshot or interface preview.
+
+Use consistent spacing and typography.
+
+Avoid excessive text density.
+
+---
+
+## 5. Access Comparison
+
+Include a compact role comparison table below the cards.
+
+Use the following documented access distinctions:
+
+| Capability | Admin | Moderator | Rider |
+|---|---|---|---|
+| Dashboard and analytics | Full access | Restricted | Restricted |
+| Products and inventory | Full access | Operational access | No unrestricted access |
+| Customers and suppliers | Full access | Operational access | Assigned delivery details only |
+| Sales and receipts | Full access | Operational access | No unrestricted access |
+| Packaging | Full access | Operational access | No unrestricted access |
+| Delivery management | Full access | Operational access | Assigned deliveries |
+| Returns and expenses | Full access | Not documented | No unrestricted access |
+| Reports | Full access | Restricted | Restricted |
+| User management | Full access | Restricted | Restricted |
+| Business settings | Full access | Restricted | Restricted |
+
+Important:
+
+- Do not interpret "restricted" as a claim that a particular permission toggle exists unless documented.
+- Do not imply that Moderators have access to Admin-only analytics or sensitive settings.
+- Do not imply that Riders can browse all customers or sales records.
+- If the actual implementation distinguishes permissions more precisely, follow the documented product reference rather than inventing details.
+
+The table must be readable on desktop and mobile. Use horizontal scrolling or another accessible responsive layout when necessary.
+
+---
+
+## 6. Visual References
+
+Reuse existing generated screenshots where relevant:
+
+- User Management & Roles.
+- Settings & Configuration.
+- Delivery Management.
+- Dashboard.
+
+Requirements:
+
+- Use the actual existing assets.
+- Do not generate duplicate screenshots.
+- Preserve screenshot aspect ratios.
+- Avoid stretching important interface details.
+- Use meaningful alt text.
+- Lazy-load below-the-fold images.
+
+If a screenshot is unavailable, use a lightweight CSS-based role illustration.
+
+Do not fabricate a new permission interface and present it as an actual application screenshot.
+
+---
+
+## 7. Closing Message
+
+Add a short closing statement below the role comparison.
+
+Heading:
+
+**One Platform. A More Organized Team.**
+
+Description:
+
+"Keep administrative oversight, daily operations, and delivery responsibilities organized within one business management platform."
+
+CTA:
+
+`Explore the Interactive Demo`
+
+Link to:
+
+`#demo`
+
+Secondary CTA:
+
+`Request a Demo`
+
+Connect to the existing contact or demo-request destination if available. Otherwise, defer the connection until Task 10 rather than creating a broken link.
+
+---
+
+## 8. Responsive Design
+
+Desktop:
+- Three clearly readable role cards.
+- Comparison table with comfortable column widths.
+- Balanced visual hierarchy.
+
+Tablet:
+- Adapt cards to available width.
+- Keep role descriptions readable.
+- Avoid excessively compressed comparison columns.
+
+Mobile:
+- Stack role cards vertically.
+- Ensure access lists remain readable.
+- Make comparison table horizontally scrollable if necessary.
+- Keep all controls and links accessible.
+- Prevent page-level horizontal overflow.
+
+---
+
+## 9. Accessibility
+
+- Use semantic headings.
+- Use a semantic table with appropriate header cells.
+- Do not communicate access levels through color alone.
+- Ensure role badges have readable text.
+- Provide meaningful image alt text.
+- Maintain sufficient contrast.
+- Ensure keyboard accessibility.
+- Provide visible focus indicators.
+- Respect reduced-motion preferences.
+
+---
+
+## 10. SEO
+
+Use natural language related to:
+
+- Role-based access control.
+- Inventory management for teams.
+- Business management software.
+- Team access permissions.
+- Inventory and delivery operations.
+
+Do not keyword-stuff the content.
+
+Preserve the website's existing SEO metadata structure.
+
+---
+
+## 11. Vercel Production Readiness — Mandatory
+
+### Frontend
+- Use the existing framework.
+- Keep the section self-contained.
+- Do not introduce unnecessary dependencies.
+- Do not require a backend service.
+
+### Assets
+- Use production-safe asset paths.
+- Ensure images are included in the production build.
+- Do not reference local filesystem paths.
+
+### Security
+- Do not expose production credentials.
+- Do not connect to the production SAGA Inventory application.
+- Do not implement actual user authentication or permissions in this marketing section.
+
+### Performance
+- Keep role cards lightweight.
+- Optimize image loading.
+- Avoid unnecessary animations.
+- Prevent layout shifts.
+
+### Deployment
+- Preserve existing Vercel configuration.
+- Do not create a new Vercel project.
+- Do not deploy without authorization.
+
+---
+
+## 12. Restrictions
+
+- Do not modify Tasks 01–08 unnecessarily.
+- Do not modify the operational SAGA Inventory application.
+- Do not connect to production APIs or databases.
+- Do not invent role permissions.
+- Do not claim Riders have live GPS tracking.
+- Do not claim Moderators have Admin-only analytics access.
+- Do not claim formal security or compliance certifications.
+- Do not build the Contact section.
+- Do not proceed to Task 10.
+
+---
+
+## 13. Verification
+
+After implementation:
+
+1. Verify all three role cards.
+2. Check role descriptions against PRODUCT_REFERENCE.md.
+3. Verify the access comparison table.
+4. Check that no unsupported permissions are presented.
+5. Verify screenshot assets.
+6. Test desktop, tablet, and mobile layouts.
+7. Test comparison table responsiveness.
+8. Check accessibility and keyboard navigation.
+9. Verify CTA destinations.
+10. Run linting if configured.
+11. Run TypeScript checks if configured.
+12. Run the production build.
+13. Confirm Vercel compatibility.
+
+---
+
+## 14. Acceptance Criteria
+
+Task 09 is complete only when:
+
+1. The User Roles & Access section exists.
+2. Admin, Moderator, and Rider roles are explained.
+3. Role descriptions accurately reflect documented permissions.
+4. The comparison table is implemented.
+5. Screenshots or illustrations are appropriate.
+6. Responsive layouts work correctly.
+7. Accessibility requirements are addressed.
+8. CTA links work.
+9. Previous sections remain functional.
+10. No unsupported permission claims are made.
+11. The production build succeeds.
+12. Vercel compatibility is maintained.
+
+---
+
+## 15. Final Report
+
+Provide:
+
+- Section structure.
+- Role cards implemented.
+- Access comparison details.
+- Screenshots reused.
+- Components created or modified.
+- Responsive testing results.
+- Accessibility checks.
+- CTA destinations.
+- Dependencies added or removed.
+- Local production build result.
+- Vercel compatibility findings.
+- Outstanding issues.
+
+**Stop after Task 09. Do not start Task 10. Wait for the next task instruction.**

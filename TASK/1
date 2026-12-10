@@ -1,0 +1,227 @@
+# TASK 01 — REPOSITORY & PROJECT FOUNDATION
+
+## Objective
+
+Prepare the separate SAGA Inventory public marketing website repository for development.
+
+This project is exclusively for the public-facing SAGA Inventory marketing website. It must remain completely separate from the existing operational SAGA Inventory application.
+
+The goal of this task is to inspect the repository, understand the existing documentation, establish the project structure, and prepare a clean development foundation.
+
+Do not start building the actual marketing website sections yet.
+
+---
+
+## 1. Mandatory Initial Inspection
+
+Before making any changes:
+
+1. Identify the currently opened Git repository.
+2. Identify the active branch.
+3. Inspect the complete existing project structure.
+4. Read the following project documentation if available:
+
+   - AGENTS.md
+   - README.md
+   - PROJECT_OVERVIEW.md
+   - DESIGN.md
+   - CONTENT_GUIDELINES.md
+   - PRODUCT_REFERENCE.md
+   - ARCHITECTURE.md
+   - SECURITY_AND_PRIVACY.md
+   - IMPLEMENTATION_PLAN.md
+
+5. Inspect the existing package configuration and installed dependencies.
+6. Identify the current framework, build system, styling system, and deployment configuration.
+7. Check whether a website scaffold already exists.
+
+Do not overwrite or recreate existing working configurations without a clear reason.
+
+If a required document is missing, report it instead of inventing its contents.
+
+---
+
+## 2. Project Isolation — Critical Requirement
+
+This is a separate public marketing website.
+
+The existing SAGA Inventory production application must remain untouched.
+
+Do not modify:
+
+- Existing operational application source code.
+- Production Supabase database.
+- Production authentication.
+- Existing inventory APIs.
+- Existing database schemas or migrations.
+- Existing operational workflows.
+- Existing Vercel production project.
+- Existing environment variables or secrets.
+
+Do not connect the marketing website to the production database.
+
+Do not reuse production authentication or administrative credentials.
+
+The marketing website must be independently deployable.
+
+---
+
+## 3. Technology and Architecture
+
+Follow the architecture documented in the project documentation.
+
+Before selecting or changing any technology, inspect the existing repository and documentation.
+
+Requirements:
+
+- Maintain a modern, maintainable frontend architecture.
+- Use reusable components.
+- Use TypeScript where supported by the documented stack.
+- Use the documented styling framework.
+- Keep dependencies minimal.
+- Avoid unnecessary libraries.
+- Ensure compatibility with the intended Vercel deployment.
+
+Do not introduce a backend, database, authentication system, or external service unless explicitly required by the project documentation.
+
+If the repository is already configured correctly, preserve its configuration.
+
+---
+
+## 4. Establish the Project Structure
+
+Create or organize a clean structure suitable for the marketing website.
+
+Follow existing project conventions where possible.
+
+The architecture should support:
+
+- Reusable UI components.
+- Website sections.
+- Layout components.
+- Static assets.
+- Brand assets.
+- Application screenshot assets.
+- Styles and design tokens.
+- Utility functions.
+- SEO and metadata configuration.
+
+Keep the structure simple and scalable.
+
+Do not create unnecessary folders or placeholder files without a purpose.
+
+---
+
+## 5. Brand Asset Preparation
+
+Inspect the existing repository for the official SAGA logo and other available brand assets.
+
+Do not invent or redesign the logo.
+
+If the logo is not available:
+
+- Create an appropriate asset location.
+- Document the missing asset.
+- Do not substitute an unrelated logo.
+
+Prepare a clear location for the 12 generated SAGA Inventory application screenshots.
+
+Do not generate or modify the screenshots in this task.
+
+---
+
+## 6. Development Environment
+
+Prepare the project so that a developer can run it locally.
+
+Verify:
+
+- Dependencies install successfully.
+- The development server starts.
+- The production build completes.
+- TypeScript checks pass, if applicable.
+- Existing linting commands pass, if configured.
+
+Fix only issues directly related to the foundation established in this task.
+
+Do not hide errors by disabling TypeScript checks, linting, or build validation.
+
+---
+
+## 7. Initial Website Placeholder
+
+Create only a minimal temporary homepage to verify that the project runs.
+
+It may contain:
+
+- SAGA Inventory name.
+- A simple placeholder heading.
+- A short description identifying the project as the public marketing website.
+
+Do not build the actual hero section, navigation, animations, features, or marketing sections.
+
+Those will be implemented in later tasks.
+
+---
+
+## 8. Documentation
+
+Update the project README with:
+
+- Project purpose.
+- Technology stack.
+- Installation instructions.
+- Local development command.
+- Production build command.
+- Project structure overview.
+
+Document any architectural decisions or missing prerequisites discovered during inspection.
+
+Do not duplicate the entire project documentation.
+
+---
+
+## 9. Restrictions
+
+- Do not proceed to Task 02.
+- Do not build the website design yet.
+- Do not introduce unnecessary dependencies.
+- Do not connect to production services.
+- Do not modify the existing operational SAGA Inventory application.
+- Do not deploy to production.
+- Do not commit or push changes unless explicitly instructed.
+
+---
+
+## 10. Acceptance Criteria
+
+Task 01 is complete only when:
+
+1. The correct marketing repository has been identified.
+2. Existing documentation has been inspected.
+3. The project foundation is established.
+4. The project structure is clean and maintainable.
+5. Brand asset locations are prepared.
+6. The local development server works.
+7. The production build succeeds.
+8. The README contains accurate setup instructions.
+9. No production inventory application resources have been modified.
+10. No work from Task 02 or later has been started.
+
+---
+
+## 11. Final Report
+
+After completing the task, provide a concise report containing:
+
+- Repository and branch inspected.
+- Existing technology stack.
+- Changes made.
+- New files and folders created.
+- Dependencies added or removed, with reasons.
+- Development server verification.
+- Production build verification.
+- Missing assets or blockers.
+- Confirmation that the operational SAGA Inventory application remains untouched.
+
+**Stop after Task 01. Wait for the next task instruction.**
