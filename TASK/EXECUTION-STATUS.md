@@ -20,6 +20,7 @@ Date: 2026-12-10
 | 12 Final Testing and Deployment | COMPLETED WITH LIMITATIONS | Production build and lint pass; desktop/mobile browser checks pass; no deployment performed. |
 | 14 Enterprise Footer and Verified Links | COMPLETED WITH LIMITATIONS | Added a responsive enterprise footer with verified in-page navigation and explicit transparency about unavailable legal documents and demo submission. |
 | 15 Application Gallery Quality Repair | COMPLETED | Corrected distorted screenshot rendering, improved gallery hierarchy and responsive thumbnail navigation; no source screenshot assets changed. |
+| 16 Product Overview, Motion, and Footer Polish | COMPLETED | Replaced the redundant overview presentation with a text-led layout, added restrained responsive motion and reduced-motion support, and updated the footer attribution. |
 
 ## Validation
 
@@ -62,6 +63,34 @@ Thumbnail images also used `object-fit: cover` and 11px ellipsized labels. The s
 - No horizontal overflow at 1920 × 1080, 1440 × 900, 1024 × 768, 768 × 1024, 390 × 844, and 360 × 800. Measured screenshot display ratios stayed within 0.002 of the original 1.6:1.
 - Captured desktop, tablet preview, tablet thumbnail-grid, and mobile preview screenshots in the browser verification.
 - No deployment performed. The production inventory application and its repository were not modified.
+
+## Task 16 — Product Overview, Motion, and Footer Polish
+
+### Findings and changes
+
+- The Product Overview repeated the dashboard image and overlapping value-card content, adding visual weight and vertical space without new information. Replaced that treatment with a text-led editorial layout and three concise propositions; the separate hero screenshot remains.
+- Added restrained hero, scroll-reveal, gallery, demo-view, lightbox, navigation, and hover transitions. Scroll reveals are visible by default and only animate after intersection; the reduced-motion preference disables animation and smooth scrolling.
+- Added a close-timer fallback for the lightbox so it still closes if its exit animation does not fire.
+- Removed the footer Trust & Transparency block and added the requested “Built & Developed by Spudblocks” link. It opens in a new tab with `noopener noreferrer`; its touch target is at least 44px.
+- Added intrinsic `3200 × 2000` dimensions to the Returns and Expenses screenshots, preventing lazy-load layout shift. Verified the feature section height remains stable while these images load.
+- Removed obsolete footer CSS left behind by the footer markup update. No dependency was added.
+
+### Files modified
+
+- `src/App.tsx` — text-led Product Overview, reveal/active-section behavior, transition states and lightbox fallback, screenshot intrinsic dimensions, and footer attribution.
+- `src/index.css` — responsive editorial layout, motion/reduced-motion rules, transition feedback, footer attribution sizing, and obsolete footer styling cleanup.
+- `TASK/EXECUTION-STATUS.md` — Task 16 findings and verification record.
+
+### Verification
+
+- `npm run build`: Passed.
+- `npm run lint`: Passed.
+- `git diff --check`: Passed.
+- Browser verification: no horizontal overflow at all seven tested desktop, tablet, and mobile viewport sizes. Product Overview contains no image and retains its three propositions; the hero screenshot remains. The Trust & Transparency block is absent, and the Spudblocks URL, new-tab behavior, and secure `rel` attributes are correct.
+- Confirmed responsive Overview layout (three columns on wider screens, stacked on mobile) and footer layout (four, two, then one column). The attribution link retains a 44px minimum target.
+- Confirmed gallery keyboard/previous-next navigation and transition, demo view switching/search/reset, mobile menu and active-section indication, and lightbox open/close including Escape and the animation-fallback path.
+- Reduced-motion emulation leaves content visible, skips reveal animation, disables smooth scrolling, and closes the lightbox immediately. At a 390 × 844 emulated mobile viewport, no continuous animation remained after transitions settled; this was not a physical-device performance test.
+- Visually inspected desktop and mobile Product Overview/footer views. No deployment performed; the production inventory application and its repository were not modified.
 
 ## Known Limitations
 

@@ -85,6 +85,15 @@ function App() {
   }, [lightboxOpen])
 
   useEffect(() => {
+    if (!lightboxClosing) return
+    const timeout = window.setTimeout(() => {
+      setLightboxOpen(false)
+      setLightboxClosing(false)
+    }, 180)
+    return () => window.clearTimeout(timeout)
+  }, [lightboxClosing])
+
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
 
     const targets = document.querySelectorAll<HTMLElement>('[data-reveal]')

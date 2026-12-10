@@ -177,12 +177,8 @@ td { font-size: 14px; }
 .privacy-note { margin: 12px 0 0; color: var(--secondary); font-size: 12px; text-align: center; }
 .form-notice { margin: 16px 0 0; padding: 12px; border: 1px solid #F0C27A; border-radius: 6px; background: #FFF7E8; color: #7C4A12; font-size: 13px; }
 .footer { padding: 56px 0 24px; background: var(--deep-teal); color: var(--white); }
-.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .footer-brand { min-height: 44px; color: var(--white); }
 .footer-brand .brand-mark { background: var(--mint); color: var(--deep-teal); }
-.footer-grid > div p { color: #BDD1CE; }
-.footer nav { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px 24px; }
-.footer nav a { color: #D6E7E4; text-decoration: none; }
 @media (max-width: 1024px) {
   .container { width: min(100% - 40px, 1180px); }
   .section { padding: 88px 0; }
@@ -237,7 +233,6 @@ td { font-size: 14px; }
   .role-table { overflow-x: auto; }
   .form-grid { grid-template-columns: 1fr; }
   .form-grid label.full { grid-column: auto; }
-  .footer-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 390px) {
   .hero-copy h1 { font-size: 38px; }
@@ -380,8 +375,8 @@ td { font-size: 14px; }
 .footer a:hover { color: var(--mint); }
 .footer-bottom { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid rgba(220,232,229,.2); }
 .footer-bottom .copyright { margin: 0; color: #BDD1CE; font-size: 13px; }
-.footer-attribution { margin: 0; color: #BDD1CE; font-size: 13px; }
-.footer-attribution a { color: #D6E7E4; text-decoration: none; transition: color .18s ease; }
+.footer-attribution { display: flex; align-items: center; margin: 0; color: #BDD1CE; font-size: 13px; }
+.footer-attribution a { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 4px; color: #D6E7E4; text-decoration: none; transition: color .18s ease; }
 .footer-attribution a:hover { color: var(--mint); }
 @media (max-width: 1024px) {
   .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 48px; }
