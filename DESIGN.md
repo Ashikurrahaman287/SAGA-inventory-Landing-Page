@@ -54,7 +54,7 @@ Use the supplied hex values consistently through CSS variables or design tokens.
 
 - SAGA wordmark/logo.
 - Links: Product, Features, How It Works, Roles.
-- Primary action: Request a Demo.
+- Primary action: Contact Our Team.
 - Mobile navigation must be keyboard accessible and usable without hover.
 
 ### B. Hero
@@ -65,7 +65,7 @@ Suggested copy:
 **Headline:** Take Control of Your Business Operations.  
 **Supporting text:** One platform to manage inventory, sales, customers, payments, and deliveries — with greater visibility and control.  
 **Primary CTA:** Explore Interactive Demo  
-**Secondary CTA:** Request a Demo
+**Secondary CTA:** Contact Our Team
 
 Visual direction:
 - Light or soft-mint canvas with a deep-teal visual anchor.
@@ -128,7 +128,7 @@ Explain dashboard summaries and operational visibility carefully. Do not describ
 
 ### J. Final CTA and footer
 
-- Clear demo request action.
+- Clear contact action that opens the approved email destination.
 - Contact details must come from owner-approved configuration.
 - Include product name and concise positioning.
 - Add privacy/legal links only when real pages exist.

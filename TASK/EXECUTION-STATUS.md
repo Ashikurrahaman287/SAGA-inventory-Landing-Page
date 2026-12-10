@@ -21,15 +21,18 @@ Date: 2026-12-10
 | 14 Enterprise Footer and Verified Links | COMPLETED WITH LIMITATIONS | Added a responsive enterprise footer with verified in-page navigation and explicit transparency about unavailable legal documents and demo submission. |
 | 15 Application Gallery Quality Repair | COMPLETED | Corrected distorted screenshot rendering, improved gallery hierarchy and responsive thumbnail navigation; no source screenshot assets changed. |
 | 16 Product Overview, Motion, and Footer Polish | COMPLETED | Replaced the redundant overview presentation with a text-led layout, added restrained responsive motion and reduced-motion support, and updated the footer attribution. |
+| 17 Enterprise Motion and Contact Team | COMPLETED WITH LIMITATION | Added selective, reduced-motion-aware animation; removed the contact form and replaced it with email-only contact links. Mail-client handoff depends on the visitor's device configuration. |
 
 ## Validation
 
 - `npm run build`: Passed
 - `npm run lint`: Passed
-- TypeScript diagnostics: No errors in edited application or CSS files
-- Desktop browser: 1440px, no horizontal overflow; gallery/lightbox and navigation verified
-- Mobile browser: 390px, no horizontal overflow; menu and synthetic demo search verified
-- Contact form: Required-field and valid-input behavior verified; submission correctly reports that live submission is not configured
+- TypeScript diagnostics: No errors; production build's `tsc -b` passed
+- Desktop, tablet, and mobile browser: no horizontal overflow at 1920 × 1080, 1440 × 900, 1280 × 800, 1024 × 768, 768 × 1024, 390 × 844, and 360 × 800
+- Contact links: Exact CTA and visible-email `mailto:` destinations verified; no contact form or contact inputs remain
+- Reduced-motion emulation: content remains visible, entrance animations are disabled, smooth scrolling is disabled, and lightbox closes immediately
+- Gallery: All 12 thumbnails remain, keyboard arrow navigation works, selection does not autoplay, and lightbox opens/closes
+- Browser console and page errors: None observed
 - Lighthouse: Not run
 
 ## Task 15 — Application Gallery Quality Repair
@@ -92,9 +95,38 @@ Thumbnail images also used `object-fit: cover` and 11px ellipsized labels. The s
 - Reduced-motion emulation leaves content visible, skips reveal animation, disables smooth scrolling, and closes the lightbox immediately. At a 390 × 844 emulated mobile viewport, no continuous animation remained after transitions settled; this was not a physical-device performance test.
 - Visually inspected desktop and mobile Product Overview/footer views. No deployment performed; the production inventory application and its repository were not modified.
 
+## Task 17 — Enterprise-Grade Motion and Contact Section
+
+### Changes
+
+- Extended the existing no-dependency motion system with sequential hero text and preview entrances, a one-time subtle hero wash, Overview accent-line reveals, staggered feature and role cards, gallery image/lightbox transitions, workflow step reveals and a connecting line, and restrained navigation, button, card, and footer hover feedback.
+- Kept the Product Overview image-free and preserved the existing screenshot gallery, all 12 screenshots, navigation controls, active selection, and lightbox behavior.
+- Removed the Request a Demo form, its inputs, validation/submission handlers, notices, and form-specific layout styles. The interactive product preview remains local and synthetic.
+- Replaced the form with the requested Contact Our Team content. The primary CTA uses `mailto:ceo@spudblocks.com?subject=SAGA%20Inventory%20-%20Business%20Inquiry`; the visible email link uses `mailto:ceo@spudblocks.com`.
+- Preserved content visibility and disabled animation/smooth scrolling under `prefers-reduced-motion: reduce`. Added no dependencies or production configuration.
+
+### Files modified
+
+- `src/App.tsx` — removed the contact form and handler, added email-only contact links, updated site CTAs, and marked the workflow for reveal motion.
+- `src/index.css` — removed contact-form styles and added the contact panel, motion transitions, workflow line, responsive adjustments, and reduced-motion handling.
+- `README.md`, `PROJECT_OVERVIEW.md`, `DESIGN.md`, and `CONTENT_GUIDELINES.md` — aligned site/contact guidance with the email-only contact flow.
+- `TASK/EXECUTION-STATUS.md` — recorded Task 17 status and verification.
+
+### Verification
+
+- `npm run build`: Passed, including TypeScript compilation.
+- `npm run lint`: Passed.
+- `git diff --check`: Passed.
+- Browser-tested all requested viewport sizes: 1920 × 1080, 1440 × 900, 1280 × 800, 1024 × 768, 768 × 1024, 390 × 844, and 360 × 800; no horizontal overflow. Visually inspected the contact section at desktop/tablet and mobile sizes.
+- Confirmed there are no contact forms, fields, submission handlers, or stale form-specific styles in the app. Both `mailto:` hrefs exactly match the requested destinations.
+- Verified hero and scroll-reveal animations, gallery arrow selection and no autoplay, lightbox open/close, and mobile menu open/close. The gallery retains all 12 thumbnail buttons.
+- Under reduced-motion emulation, content remains visible, hero entrance animations are disabled, smooth scrolling is off, and the lightbox closes immediately.
+- No browser console or page errors observed. The `mailto:` link targets were verified; opening a visitor's default email application is dependent on device/browser protocol handling and cannot be guaranteed by this browser session.
+- No deployment, push, commit, production configuration change, or operational application change was made.
+
 ## Known Limitations
 
-- Live demo-request submissions are not configured.
+- The site has no contact submission backend; contacting the team is email-client based.
 - No approved production domain is available for canonical URL metadata.
 - Screenshots have not been independently redaction-reviewed in this task execution.
 - Automated Lighthouse scoring was not run.

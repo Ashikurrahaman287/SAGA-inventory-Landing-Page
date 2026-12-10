@@ -21,7 +21,7 @@ This website is a **marketing and product showcase website**, not a new inventor
 3. Present the actual modules and workflows accurately.
 4. Help prospective customers understand how the modules work together.
 5. Offer a clearly labelled interactive demo using synthetic data.
-6. Encourage visitors to request a product demonstration or contact the business.
+6. Encourage visitors to explore the demo and contact the team.
 7. Establish a credible, polished and independent SAGA brand.
 
 ## 4. Audience and messaging
@@ -40,7 +40,7 @@ Do not promise specific financial results, guaranteed savings, error elimination
 - Product workflow explanation.
 - Admin, Moderator and Rider role overview.
 - Interactive demonstration with synthetic local data.
-- Demo request/contact enquiry path.
+- Direct contact invitation using the owner-approved email address.
 - Basic SEO metadata, accessibility and performance.
 - Independent deployment configuration for the marketing site.
 
@@ -56,9 +56,9 @@ Do not promise specific financial results, guaranteed savings, error elimination
 ## 6. Primary calls to action
 
 - **Explore Interactive Demo**
-- **Request a Demo**
+- **Contact Our Team**
 
-Do not invent a phone number, email address, office address, price or response-time commitment. Use configurable placeholders until the owner provides approved contact details.
+Do not invent a phone number, office address, price or response-time commitment. Use only owner-approved contact details.
 
 ## 7. Success criteria
 
@@ -66,7 +66,7 @@ Do not invent a phone number, email address, office address, price or response-t
 - The actual product interface is visible and presented clearly.
 - Every feature claim matches the existing product reference.
 - The demo cannot access or change production data.
-- The enquiry path works and provides clear success/error feedback.
+- The contact path opens the visitor's default email application using the approved mailto destination; the website does not simulate form submission.
 - The site is usable on mobile, keyboard accessible and reasonably fast.
 - The marketing site can be deployed without changing the existing app.
 

@@ -1,6 +1,6 @@
 # SAGA Inventory — Marketing Website
 
-This repository contains the public marketing website for SAGA Inventory. It presents the existing product, showcases approved screenshots, provides a synthetic interactive demo, and offers a demo-request form interface.
+This repository contains the public marketing website for SAGA Inventory. It presents the existing product, showcases approved screenshots, provides a synthetic interactive demo, and offers a direct email contact path.
 
 This project is separate from the operational SAGA Inventory application. It does not connect to production databases, APIs, authentication, or credentials.
 
@@ -40,7 +40,7 @@ TASK/                Implementation task specifications
 
 ## Submission Status
 
-The demo-request form validates input but does not submit to a live service. Live submission remains disabled until an approved form provider or serverless endpoint is supplied.
+The contact section opens the visitor's default email application through a `mailto:` link to `ceo@spudblocks.com`. The site does not collect or submit contact forms.
 
 ## Project Boundary
 

@@ -56,5 +56,5 @@ Do not create fictional testimonials, quotes, ratings, client names or partner l
 
 ## Calls to action
 
-Use “Explore Interactive Demo” and “Request a Demo”. Do not imply that the visitor can create a production account unless that process is explicitly approved.
+Use “Explore Interactive Demo” and “Contact Our Team”. Contact calls to action should use the owner-approved email destination and must not imply that a demo request was submitted by the website. Do not imply that visitors can create a production account unless that process is explicitly approved.
 

@@ -52,7 +52,6 @@ function App() {
   const [demoQuery, setDemoQuery] = useState('')
   const [saleFilter, setSaleFilter] = useState('All')
   const [deliveryFilter, setDeliveryFilter] = useState('All')
-  const [formNotice, setFormNotice] = useState('')
 
   const openLightbox = () => {
     setLightboxClosing(false)
@@ -89,7 +88,7 @@ function App() {
     const timeout = window.setTimeout(() => {
       setLightboxOpen(false)
       setLightboxClosing(false)
-    }, 180)
+    }, 260)
     return () => window.clearTimeout(timeout)
   }, [lightboxClosing])
 
@@ -132,16 +131,6 @@ function App() {
   }, [])
 
   const openShot = (index: number) => setSelectedShot((index + screenshots.length) % screenshots.length)
-
-  const submitForm = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = event.currentTarget
-    if (!form.checkValidity()) {
-      form.reportValidity()
-      return
-    }
-    setFormNotice('Live submission is not configured. Please use this form only after an approved submission service is connected.')
-  }
 
   const renderDemoTable = () => {
     if (demoView === 'Dashboard') {
@@ -193,7 +182,7 @@ function App() {
           <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="main-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Close' : 'Menu'}</button>
           <div id="main-menu" className={`nav-menu ${menuOpen ? 'open' : ''}`}>
             <a href="#overview" aria-current={activeSection === 'overview' ? 'location' : undefined} onClick={() => setMenuOpen(false)}>Overview</a><a href="#features" aria-current={activeSection === 'features' ? 'location' : undefined} onClick={() => setMenuOpen(false)}>Features</a><a href="#screenshots" aria-current={activeSection === 'screenshots' ? 'location' : undefined} onClick={() => setMenuOpen(false)}>Screenshots</a><a href="#how-it-works" aria-current={activeSection === 'how-it-works' ? 'location' : undefined} onClick={() => setMenuOpen(false)}>How It Works</a><a href="#user-roles" aria-current={activeSection === 'user-roles' ? 'location' : undefined} onClick={() => setMenuOpen(false)}>User Roles</a>
-            <a className="button button-primary nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>Request a Demo</a>
+            <a className="button button-primary nav-cta" href="#contact" onClick={() => setMenuOpen(false)}>Contact Our Team</a>
           </div>
         </nav>
       </header>
@@ -201,11 +190,11 @@ function App() {
       <main id="top">
         <section className="hero-section">
           <div className="container hero-grid">
-            <div className="hero-copy hero-enter">
+            <div className="hero-copy">
               <p className="eyebrow">SAGA INVENTORY · BUSINESS MANAGEMENT SOFTWARE</p>
               <h1>Take Control of Your Inventory. Run Your Business Smarter.</h1>
               <p className="hero-lede">Manage products, stock levels, sales, customers, suppliers, packaging, deliveries, and operational expenses — all from one organized platform.</p>
-              <div className="hero-actions"><a className="button button-primary" href="#contact">Request a Demo</a><a className="button button-secondary" href="#features">Explore Features</a></div>
+              <div className="hero-actions"><a className="button button-primary" href="#contact">Contact Our Team</a><a className="button button-secondary" href="#features">Explore Features</a></div>
               <p className="hero-trust">One platform. Clearer operations. Better visibility.</p>
             </div>
             <div className="hero-visual hero-enter"><div className="browser-frame"><div className="browser-bar"><i></i><i></i><i></i><span>Business workspace</span></div><img src="/screenshots/SAGA_dashboard_3200x2000.png" alt="SAGA Inventory dashboard showing business operation summaries" width="3200" height="2000" /></div></div>
@@ -250,17 +239,15 @@ function App() {
         </div></section>
 
         <section id="how-it-works" className="section"><div className="container"><div className="section-heading" data-reveal><p className="eyebrow">A SIMPLER WAY TO MANAGE YOUR BUSINESS</p><h2>From Inventory to Delivery. Everything in One Organized Workflow.</h2><p>SAGA Inventory brings essential business operations together, helping your team organize products, manage sales, coordinate deliveries, and maintain better visibility across daily activities.</p></div>
-          <div className="workflow" data-reveal-stagger><article data-reveal><span>01</span><div><h3>Build Your Product Catalog</h3><p>Add products, organize categories, maintain product information, and monitor stock levels from one central place.</p></div><img src="/screenshots/SAGA_products_3200x2000.png" alt="Product catalog and inventory workflow" loading="lazy" /></article><article data-reveal><span>02</span><div><h3>Keep Business Relationships Organized</h3><p>Maintain customer and supplier information, review account details, and keep track of outstanding balances.</p></div><img src="/screenshots/SAGA_customers_3200x2000.png" alt="Customer and supplier records workflow" loading="lazy" /></article><article data-reveal><span>03</span><div><h3>Manage Sales with Clear Records</h3><p>Record sales, generate receipts, review payment information, and monitor outstanding customer balances.</p></div><img src="/screenshots/SAGA_sales_3200x2000.png" alt="Sales and receipt workflow" loading="lazy" /></article><article data-reveal><span>04</span><div><h3>Organize Packaging and Deliveries</h3><p>Move orders through packaging and delivery workflows, assign delivery responsibilities, and monitor order statuses.</p></div><img src="/screenshots/SAGA_packaging_3200x2000.png" alt="Packaging and delivery workflow" loading="lazy" /></article><article data-reveal><span>05</span><div><h3>Understand Your Business Operations</h3><p>Use dashboards and reports to review sales activity, payment information, inventory levels, and operational costs.</p></div><img src="/screenshots/SAGA_reports_3200x2000.png" alt="Business dashboard and reporting workflow" loading="lazy" /></article></div><div className="closing-cta" data-reveal><div><h3>Bring Your Daily Operations Together.</h3><p>Discover how SAGA Inventory can help your team manage essential business activities through one organized platform.</p></div><div><a className="button button-primary" href="#demo">Explore the Interactive Demo</a><a className="button button-text" href="#contact">Request a Demo</a></div></div>
+          <div className="workflow" data-reveal data-reveal-stagger><article data-reveal><span>01</span><div><h3>Build Your Product Catalog</h3><p>Add products, organize categories, maintain product information, and monitor stock levels from one central place.</p></div><img src="/screenshots/SAGA_products_3200x2000.png" alt="Product catalog and inventory workflow" loading="lazy" /></article><article data-reveal><span>02</span><div><h3>Keep Business Relationships Organized</h3><p>Maintain customer and supplier information, review account details, and keep track of outstanding balances.</p></div><img src="/screenshots/SAGA_customers_3200x2000.png" alt="Customer and supplier records workflow" loading="lazy" /></article><article data-reveal><span>03</span><div><h3>Manage Sales with Clear Records</h3><p>Record sales, generate receipts, review payment information, and monitor outstanding customer balances.</p></div><img src="/screenshots/SAGA_sales_3200x2000.png" alt="Sales and receipt workflow" loading="lazy" /></article><article data-reveal><span>04</span><div><h3>Organize Packaging and Deliveries</h3><p>Move orders through packaging and delivery workflows, assign delivery responsibilities, and monitor order statuses.</p></div><img src="/screenshots/SAGA_packaging_3200x2000.png" alt="Packaging and delivery workflow" loading="lazy" /></article><article data-reveal><span>05</span><div><h3>Understand Your Business Operations</h3><p>Use dashboards and reports to review sales activity, payment information, inventory levels, and operational costs.</p></div><img src="/screenshots/SAGA_reports_3200x2000.png" alt="Business dashboard and reporting workflow" loading="lazy" /></article></div><div className="closing-cta" data-reveal><div><h3>Bring Your Daily Operations Together.</h3><p>Discover how SAGA Inventory can help your team manage essential business activities through one organized platform.</p></div><div><a className="button button-primary" href="#demo">Explore the Interactive Demo</a><a className="button button-text" href="#contact">Contact Our Team</a></div></div>
         </div></section>
 
         <section id="user-roles" className="section section-tint"><div className="container"><div className="section-heading" data-reveal><p className="eyebrow">BUILT FOR YOUR TEAM</p><h2>The Right Access for Every Role.</h2><p>Give your team the tools they need to manage their responsibilities while keeping administrative controls organized.</p></div>
           <div className="role-grid" data-reveal-stagger><article data-reveal className="role-card primary"><div className="role-head"><span>ADMIN</span><b>Complete Business Control</b></div><p>Admins have access to all major modules and administrative controls.</p><ul><li>Dashboard and analytics</li><li>Products and inventory</li><li>Sales and receipts</li><li>User management and settings</li></ul><img src="/screenshots/saga-user-management.png" alt="SAGA Inventory user management screenshot" loading="lazy" /></article><article data-reveal className="role-card"><div className="role-head"><span>MODERATOR</span><b>Manage Everyday Operations</b></div><p>Moderators manage key operational activities without administrative analytics or sensitive settings.</p><ul><li>Products and customers</li><li>Sales and packaging</li><li>Delivery workflows</li><li>Restricted admin access</li></ul><img src="/screenshots/SAGA_sales_3200x2000.png" alt="SAGA Inventory sales operations" loading="lazy" /></article><article data-reveal className="role-card"><div className="role-head"><span>RIDER</span><b>Focus on Assigned Deliveries</b></div><p>Riders review assigned delivery information and update progress for their responsibilities.</p><ul><li>Assigned delivery details</li><li>Delivery status updates</li><li>No unrestricted inventory access</li><li>No business settings access</li></ul><img src="/screenshots/SAGA_deliveries_3200x2000.png" alt="SAGA Inventory assigned deliveries" loading="lazy" /></article></div>
-          <div className="table-scroll role-table" data-reveal><table><thead><tr><th>Capability</th><th>Admin</th><th>Moderator</th><th>Rider</th></tr></thead><tbody><tr><td>Dashboard and analytics</td><td>Full access</td><td>Restricted</td><td>Restricted</td></tr><tr><td>Products and inventory</td><td>Full access</td><td>Operational access</td><td>No unrestricted access</td></tr><tr><td>Sales and receipts</td><td>Full access</td><td>Operational access</td><td>No unrestricted access</td></tr><tr><td>Packaging</td><td>Full access</td><td>Operational access</td><td>No unrestricted access</td></tr><tr><td>Delivery management</td><td>Full access</td><td>Operational access</td><td>Assigned deliveries</td></tr><tr><td>User management</td><td>Full access</td><td>Restricted</td><td>Restricted</td></tr></tbody></table></div><div className="role-close" data-reveal><div><h3>One Platform. A More Organized Team.</h3><p>Keep administrative oversight, daily operations, and delivery responsibilities organized within one business management platform.</p></div><a className="button button-primary" href="#contact">Request a Demo</a></div>
+          <div className="table-scroll role-table" data-reveal><table><thead><tr><th>Capability</th><th>Admin</th><th>Moderator</th><th>Rider</th></tr></thead><tbody><tr><td>Dashboard and analytics</td><td>Full access</td><td>Restricted</td><td>Restricted</td></tr><tr><td>Products and inventory</td><td>Full access</td><td>Operational access</td><td>No unrestricted access</td></tr><tr><td>Sales and receipts</td><td>Full access</td><td>Operational access</td><td>No unrestricted access</td></tr><tr><td>Packaging</td><td>Full access</td><td>Operational access</td><td>No unrestricted access</td></tr><tr><td>Delivery management</td><td>Full access</td><td>Operational access</td><td>Assigned deliveries</td></tr><tr><td>User management</td><td>Full access</td><td>Restricted</td><td>Restricted</td></tr></tbody></table></div><div className="role-close" data-reveal><div><h3>One Platform. A More Organized Team.</h3><p>Keep administrative oversight, daily operations, and delivery responsibilities organized within one business management platform.</p></div><a className="button button-primary" href="#contact">Contact Our Team</a></div>
         </div></section>
 
-        <section id="contact" className="section contact-section"><div className="container contact-grid"><div className="contact-copy" data-reveal><p className="eyebrow">LET'S TALK ABOUT YOUR BUSINESS</p><h2>See How SAGA Inventory Can Work for Your Business.</h2><p>Tell us a little about your business and the way you manage inventory today.</p><h3>Let's Make Your Business Operations Simpler.</h3><p>Whether you're organizing inventory, managing sales, or coordinating deliveries, discover how SAGA Inventory can support your daily operations.</p><ul><li>Explore the platform</li><li>Discuss your business requirements</li><li>Understand the available workflows</li></ul></div>
-          <form className="contact-form" data-reveal onSubmit={submitForm}><div className="form-grid"><label>Full Name *<input name="name" required /></label><label>Business Name *<input name="business" required /></label><label>Work Email *<input name="email" type="email" required /></label><label>Phone Number *<input name="phone" type="tel" required /></label><label>Business Type *<select name="businessType" required defaultValue=""><option value="" disabled>Select a type</option><option>Retail</option><option>Wholesale</option><option>E-commerce</option><option>Distribution</option><option>Manufacturing</option><option>Other</option></select></label><label>Approximate Number of Products<select name="productCount" defaultValue="Not sure"><option>Under 100</option><option>100–500</option><option>501–1,000</option><option>1,001–5,000</option><option>More than 5,000</option><option>Not sure</option></select></label><label className="full">Message *<textarea name="message" required rows={5} /></label></div><button className="button button-primary form-submit" type="submit">Request My Demo</button><p className="privacy-note">By submitting this form, you agree that your information may be used to respond to your inquiry.</p>{formNotice && <p className="form-notice" role="status">{formNotice}</p>}</form>
-        </div></section>
+        <section id="contact" className="section contact-section"><div className="container"><div className="contact-team-content" data-reveal><p className="eyebrow">CONTACT OUR TEAM</p><h2>Let's Talk About Your Business.</h2><p>Have questions about SAGA Inventory or want to explore how it can support your business operations? Get in touch with our team. We'll be happy to discuss your requirements and help you understand the platform.</p><div className="contact-team-actions"><a className="button button-primary contact-team-button" href="mailto:ceo@spudblocks.com?subject=SAGA%20Inventory%20-%20Business%20Inquiry">Contact Our Team</a><p>Email <a href="mailto:ceo@spudblocks.com">ceo@spudblocks.com</a></p></div></div></div></section>
       </main>
 
       <footer className="footer">
@@ -272,7 +259,7 @@ function App() {
               <h2>Run Your Business With Greater Clarity.</h2>
               <p className="footer-description">Manage inventory, sales, customers, suppliers, packaging, deliveries, and everyday business operations through one organized platform.</p>
               <div className="footer-actions">
-                <a className="button button-primary" href="#contact">Request a Demo</a>
+                <a className="button button-primary" href="#contact">Contact Our Team</a>
                 <a className="footer-secondary-link" href="#overview">Explore the Platform</a>
               </div>
             </div>
@@ -298,8 +285,7 @@ function App() {
             </nav>
             <nav className="footer-nav" aria-labelledby="footer-company-heading">
               <h2 id="footer-company-heading">Company</h2>
-              <a href="#contact">Contact</a>
-              <a href="#contact">Request a Demo</a>
+              <a href="#contact">Contact Our Team</a>
             </nav>
           </div>
           <div className="footer-bottom">
