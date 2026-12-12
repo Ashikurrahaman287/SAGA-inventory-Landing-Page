@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import CountUp from './components/CountUp'
 
 type DemoView = 'Dashboard' | 'Products' | 'Customers' | 'Sales' | 'Deliveries'
 
@@ -46,6 +47,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
   const [selectedShot, setSelectedShot] = useState(0)
+  const [shotDirection, setShotDirection] = useState<'next' | 'prev' | 'none'>('none')
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [lightboxClosing, setLightboxClosing] = useState(false)
   const [demoView, setDemoView] = useState<DemoView>('Dashboard')
@@ -97,6 +99,8 @@ function App() {
 
     const targets = document.querySelectorAll<HTMLElement>('[data-reveal]')
     if (!targets.length) return
+    // Hide not-yet-revealed elements only once JS is running, so content never stays hidden without it.
+    document.documentElement.classList.add('motion-ready')
 
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
@@ -108,6 +112,42 @@ function App() {
     }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' })
 
     targets.forEach((target) => observer.observe(target))
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('motion-ready')
+    }
+  }, [])
+
+  // Scroll progress bar + header shadow (rAF-throttled, no React re-renders)
+  useEffect(() => {
+    const root = document.documentElement
+    const header = document.querySelector<HTMLElement>('.site-header')
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const max = root.scrollHeight - window.innerHeight
+      root.style.setProperty('--scroll-progress', max > 0 ? String(Math.min(window.scrollY / max, 1)) : '0')
+      header?.classList.toggle('is-scrolled', window.scrollY > 8)
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  // Highlight the workflow step nearest the middle of the viewport
+  useEffect(() => {
+    const steps = document.querySelectorAll<HTMLElement>('.workflow > article')
+    if (!steps.length || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('is-active', entry.isIntersecting))
+    }, { rootMargin: '-42% 0px -42% 0px' })
+    steps.forEach((step) => observer.observe(step))
     return () => observer.disconnect()
   }, [])
 
@@ -130,16 +170,19 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
-  const openShot = (index: number) => setSelectedShot((index + screenshots.length) % screenshots.length)
+  const openShot = (index: number, direction: 'next' | 'prev' = index >= selectedShot ? 'next' : 'prev') => {
+    setShotDirection(direction)
+    setSelectedShot((index + screenshots.length) % screenshots.length)
+  }
 
   const renderDemoTable = () => {
     if (demoView === 'Dashboard') {
       return <div className="demo-dashboard">
         <div className="demo-metrics">
-          <article><span>Total Products</span><strong>248</strong></article>
-          <article><span>Total Customers</span><strong>86</strong></article>
-          <article><span>Sales Summary</span><strong>$18.4k</strong></article>
-          <article><span>Outstanding</span><strong>$2.1k</strong></article>
+          <article><span>Total Products</span><strong><CountUp value={248} /></strong></article>
+          <article><span>Total Customers</span><strong><CountUp value={86} /></strong></article>
+          <article><span>Sales Summary</span><strong><CountUp value={18.4} prefix="$" suffix="k" decimals={1} /></strong></article>
+          <article><span>Outstanding</span><strong><CountUp value={2.1} prefix="$" suffix="k" decimals={1} /></strong></article>
         </div>
         <div className="demo-grid">
           <article className="demo-panel"><div className="panel-title"><b>Low Stock Overview</b><span>DEMO DATA</span></div><div className="stock-list"><p><span>Office Paper</span><b>7 left</b></p><p><span>Desk Lamp</span><b>0 left</b></p><p><span>Storage Box</span><b>11 left</b></p></div></article>
@@ -229,9 +272,9 @@ function App() {
           <div className="gallery" data-reveal onKeyDown={(event) => {
             if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
               event.preventDefault()
-              openShot(selectedShot + (event.key === 'ArrowRight' ? 1 : -1))
+              openShot(selectedShot + (event.key === 'ArrowRight' ? 1 : -1), event.key === 'ArrowRight' ? 'next' : 'prev')
             }
-          }}><div className="gallery-main"><button type="button" className="image-button" onClick={openLightbox} aria-label={`Open ${screenshots[selectedShot].name} screenshot in full screen`}><img key={screenshots[selectedShot].file} src={`/screenshots/${screenshots[selectedShot].file}`} alt={`${screenshots[selectedShot].name} in SAGA Inventory`} width="3200" height="2000" /></button><div className="gallery-caption"><div aria-live="polite" aria-atomic="true"><span>{String(selectedShot + 1).padStart(2,'0')} / {screenshots.length}</span><h3>{screenshots[selectedShot].name}</h3><p>{screenshots[selectedShot].description}</p></div><div className="gallery-controls"><button type="button" onClick={() => openShot(selectedShot - 1)} aria-label="Previous screenshot">←</button><button type="button" onClick={() => openShot(selectedShot + 1)} aria-label="Next screenshot">→</button></div></div></div><div className="thumbnail-grid" data-reveal>{screenshots.map((shot, index) => <button type="button" key={shot.name} className={index === selectedShot ? 'thumbnail active' : 'thumbnail'} onClick={() => setSelectedShot(index)} aria-label={`Show ${shot.name} screenshot`} aria-pressed={index === selectedShot}><img src={`/screenshots/${shot.file}`} alt="" loading="lazy" /><span>{shot.name}</span></button>)}</div></div>
+          }}><div className="gallery-main" data-direction={shotDirection}><button type="button" className="image-button" onClick={openLightbox} aria-label={`Open ${screenshots[selectedShot].name} screenshot in full screen`}><img key={screenshots[selectedShot].file} src={`/screenshots/${screenshots[selectedShot].file}`} alt={`${screenshots[selectedShot].name} in SAGA Inventory`} width="3200" height="2000" /></button><div className="gallery-caption"><div aria-live="polite" aria-atomic="true"><span key={`n-${selectedShot}`}>{String(selectedShot + 1).padStart(2,'0')} / {screenshots.length}</span><h3 key={`h-${selectedShot}`}>{screenshots[selectedShot].name}</h3><p key={`p-${selectedShot}`}>{screenshots[selectedShot].description}</p></div><div className="gallery-controls"><button type="button" onClick={() => openShot(selectedShot - 1, 'prev')} aria-label="Previous screenshot">←</button><button type="button" onClick={() => openShot(selectedShot + 1, 'next')} aria-label="Next screenshot">→</button></div></div></div><div className="thumbnail-grid" data-reveal>{screenshots.map((shot, index) => <button type="button" key={shot.name} className={index === selectedShot ? 'thumbnail active' : 'thumbnail'} onClick={() => openShot(index, index > selectedShot ? 'next' : 'prev')} aria-label={`Show ${shot.name} screenshot`} aria-pressed={index === selectedShot}><img src={`/screenshots/${shot.file}`} alt="" loading="lazy" /><span>{shot.name}</span></button>)}</div></div>
         </div></section>
 
         <section id="demo" className="section section-dark"><div className="container"><div className="section-heading light" data-reveal><p className="eyebrow">INTERACTIVE PRODUCT PREVIEW</p><h2>Experience SAGA Inventory in Action</h2><p>Explore how SAGA Inventory organizes everyday business operations through a guided, interactive product experience.</p><div className="demo-disclosure">This demonstration uses sample data and does not connect to a live SAGA Inventory account.</div></div>

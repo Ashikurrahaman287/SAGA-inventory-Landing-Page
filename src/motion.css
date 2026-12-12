@@ -1,0 +1,101 @@
+/* ==========================================================================
+   SAGA Inventory — extra motion layer
+   Restrained, teal-on-light, compositor-friendly (transform/opacity only).
+   Everything here is disabled by the prefers-reduced-motion block at the end.
+   ========================================================================== */
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.count-up { font-variant-numeric: tabular-nums; }
+/* The demo cards style every <span> as small grey label text; keep the animated number at the card's value size. */
+.demo-metrics strong .count-up { font: inherit; color: inherit; }
+
+/* --- 1. Reveal-on-scroll: hide only after JS is ready, and never trap hover transforms --- */
+.motion-ready [data-reveal]:not(.is-revealed) { opacity: 0; transform: translateY(18px); }
+[data-reveal].is-revealed,
+[data-reveal].section-heading.is-revealed > p:not(.eyebrow) { animation-fill-mode: backwards; }
+
+/* --- 2. Header: scroll progress bar + shadow once the page moves --- */
+.site-header { transition: box-shadow var(--motion-hover) ease, background-color var(--motion-hover) ease; }
+.site-header.is-scrolled { background: rgba(255,255,255,.99); box-shadow: 0 8px 28px rgba(16,42,42,.07); }
+.site-header::after {
+  position: absolute; right: 0; bottom: -1px; left: 0; height: 3px; content: "";
+  background: linear-gradient(90deg, var(--primary-teal), var(--mint));
+  transform: scaleX(var(--scroll-progress, 0)); transform-origin: left; pointer-events: none;
+}
+
+/* --- 3. Hero: slow idle float on the dashboard preview (uses `translate`, so hover `transform` still works) --- */
+.hero-visual .browser-frame { animation: hero-float 7s ease-in-out 1.2s infinite; will-change: translate; }
+.hero-visual .browser-frame:hover { animation-play-state: paused; }
+@keyframes hero-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+/* --- 4. Primary buttons: soft mint glow on hover --- */
+.button-primary { transition: background-color var(--motion-hover) ease, border-color var(--motion-hover) ease, color var(--motion-hover) ease, transform var(--motion-hover) var(--motion-ease), box-shadow var(--motion-hover) ease; }
+.button-primary:hover { box-shadow: 0 10px 24px rgba(15,118,110,.28); }
+.button-primary:active { box-shadow: 0 3px 8px rgba(15,118,110,.2); }
+
+/* --- 5. Feature cards: screenshot eases forward on hover --- */
+.feature-lead img, .feature-card img { transition: transform 360ms var(--motion-ease), box-shadow 360ms ease; }
+.feature-card:hover img, .feature-lead:hover img { transform: scale(1.018); box-shadow: 0 12px 28px rgba(16,42,42,.12); }
+
+/* --- 6. Gallery: slide in from the direction of travel --- */
+.gallery-main[data-direction="next"] .image-button img { animation-name: gallery-slide-next; }
+.gallery-main[data-direction="prev"] .image-button img { animation-name: gallery-slide-prev; }
+.gallery-caption span, .gallery-caption h3, .gallery-caption p { animation: caption-in 360ms var(--motion-ease) backwards; }
+.gallery-caption h3 { animation-delay: 40ms; }
+.gallery-caption p { animation-delay: 80ms; }
+.thumbnail.active { transform: translateY(-2px); }
+@keyframes gallery-slide-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes gallery-slide-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes caption-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- 7. Interactive demo: staggered metrics, list rows and table rows --- */
+.demo-metrics article, .stock-list p, .demo-panel tbody tr { animation: row-in 420ms var(--motion-ease) backwards; }
+.demo-metrics article:nth-child(1) { animation-delay: 60ms; }
+.demo-metrics article:nth-child(2) { animation-delay: 120ms; }
+.demo-metrics article:nth-child(3) { animation-delay: 180ms; }
+.demo-metrics article:nth-child(4) { animation-delay: 240ms; }
+.stock-list p:nth-child(1), .demo-panel tbody tr:nth-child(1) { animation-delay: 120ms; }
+.stock-list p:nth-child(2), .demo-panel tbody tr:nth-child(2) { animation-delay: 180ms; }
+.stock-list p:nth-child(3), .demo-panel tbody tr:nth-child(3) { animation-delay: 240ms; }
+.demo-panel tbody tr:nth-child(4) { animation-delay: 300ms; }
+.demo-panel tbody tr:nth-child(n+5) { animation-delay: 360ms; }
+.demo-metrics article { transition: transform var(--motion-hover) var(--motion-ease), box-shadow var(--motion-hover) ease, border-color var(--motion-hover) ease; }
+.demo-metrics article:hover { transform: translateY(-2px); border-color: #B5C9C5; box-shadow: 0 8px 20px rgba(16,42,42,.07); }
+.demo-panel tbody tr { transition: background-color var(--motion-hover) ease; }
+.demo-panel tbody tr:hover { background-color: var(--soft-mint); }
+@keyframes row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- 8. How it works: the step near the middle of the screen lights up --- */
+.workflow article { transition: transform var(--motion-hover) var(--motion-ease), border-color 280ms ease, background-color 280ms ease, box-shadow 280ms ease; }
+.workflow article > span { transition: transform 280ms var(--motion-ease), background-color 280ms ease, color 280ms ease, box-shadow 280ms ease; }
+.workflow article.is-active { border-color: #9BBAB4; background-color: #FCFEFD; box-shadow: 0 10px 28px rgba(16,42,42,.07); }
+.workflow article.is-active > span { background: var(--primary-teal); color: var(--white); transform: scale(1.08); box-shadow: 0 0 0 6px rgba(45,212,191,.22); }
+
+/* --- 9. Roles table rows glide in once the table is revealed --- */
+.role-table.is-revealed tbody tr { animation: row-in 420ms var(--motion-ease) backwards; }
+.role-table.is-revealed tbody tr:nth-child(1) { animation-delay: 120ms; }
+.role-table.is-revealed tbody tr:nth-child(2) { animation-delay: 170ms; }
+.role-table.is-revealed tbody tr:nth-child(3) { animation-delay: 220ms; }
+.role-table.is-revealed tbody tr:nth-child(4) { animation-delay: 270ms; }
+.role-table.is-revealed tbody tr:nth-child(5) { animation-delay: 320ms; }
+.role-table.is-revealed tbody tr:nth-child(6) { animation-delay: 370ms; }
+.role-table tbody tr { transition: background-color var(--motion-hover) ease; }
+.role-table tbody tr:hover { background-color: var(--soft-mint); }
+
+/* --- 10. Section eyebrows: small mint dash that draws in with the heading --- */
+.section-heading .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.section-heading .eyebrow::before { width: 22px; height: 2px; background: var(--mint); content: ""; transform: scaleX(0); transform-origin: right; transition: transform 520ms var(--motion-ease) 160ms; }
+.section-heading.is-revealed .eyebrow::before { transform: scaleX(1); }
+html:not(.motion-ready) .section-heading .eyebrow::before { transform: scaleX(1); }
+
+/* --- Reduced motion: show everything immediately, no movement --- */
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal]:not(.is-revealed) { opacity: 1; transform: none; }
+  .hero-visual .browser-frame { animation: none; will-change: auto; }
+  .site-header::after { transition: none; }
+  .section-heading .eyebrow::before { transform: scaleX(1); transition: none; }
+  .workflow article.is-active > span, .thumbnail.active, .feature-card:hover img, .feature-lead:hover img { transform: none; }
+}
