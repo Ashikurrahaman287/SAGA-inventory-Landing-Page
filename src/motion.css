@@ -107,6 +107,12 @@ html:not(.motion-ready) .section-heading .eyebrow::before { transform: scaleX(1)
   to { background-size: 100% 6px; }
 }
 
+/* --- Motion Phase 2 / Task 2: scroll-filling workflow line --- */
+.workflow::before {
+  transform: scaleY(var(--workflow-progress, 0));
+  transform-origin: top;
+}
+
 /* --- Reduced motion: show everything immediately, no movement --- */
 @media (prefers-reduced-motion: reduce) {
   .hero-copy h1 .hl { background-size: 100% 6px; animation: none; }

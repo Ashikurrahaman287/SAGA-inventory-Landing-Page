@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import CountUp from './components/CountUp'
+import useSectionProgress from './hooks/useSectionProgress'
 
 type DemoView = 'Dashboard' | 'Products' | 'Customers' | 'Sales' | 'Deliveries'
 
@@ -54,6 +55,8 @@ function App() {
   const [demoQuery, setDemoQuery] = useState('')
   const [saleFilter, setSaleFilter] = useState('All')
   const [deliveryFilter, setDeliveryFilter] = useState('All')
+
+  useSectionProgress('.workflow', '--workflow-progress')
 
   const openLightbox = () => {
     setLightboxClosing(false)
