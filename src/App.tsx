@@ -55,6 +55,7 @@ function App() {
   const [demoQuery, setDemoQuery] = useState('')
   const [saleFilter, setSaleFilter] = useState('All')
   const [deliveryFilter, setDeliveryFilter] = useState('All')
+  const [demoTouched, setDemoTouched] = useState(false)
 
   useSectionProgress('.workflow', '--workflow-progress')
 
@@ -213,7 +214,10 @@ function App() {
     return <div className="demo-panel"><div className="demo-toolbar"><label><span>Search deliveries</span><input value={demoQuery} onChange={(event) => setDemoQuery(event.target.value)} placeholder="Order or customer" /></label><label><span>Delivery status</span><select value={deliveryFilter} onChange={(event) => setDeliveryFilter(event.target.value)}><option>All</option><option>Scheduled</option><option>Out for delivery</option><option>Delivered</option></select></label></div><div className="table-scroll"><table><thead><tr><th>Order Reference</th><th>Customer</th><th>Assigned Rider</th><th>Delivery Status</th></tr></thead><tbody>{filtered.map((item) => <tr key={item.order}><td>{item.order}</td><td>{item.customer}</td><td>{item.rider}</td><td><span className="status success">{item.status}</span></td></tr>)}</tbody></table></div></div>
   }
 
+  const touchDemo = () => setDemoTouched(true)
+
   const resetDemo = () => {
+    touchDemo()
     setDemoView('Dashboard')
     setDemoQuery('')
     setSaleFilter('All')
@@ -281,7 +285,7 @@ function App() {
         </div></section>
 
         <section id="demo" className="section section-dark"><div className="container"><div className="section-heading light" data-reveal><p className="eyebrow">INTERACTIVE PRODUCT PREVIEW</p><h2>Experience SAGA Inventory in Action</h2><p>Explore how SAGA Inventory organizes everyday business operations through a guided, interactive product experience.</p><div className="demo-disclosure">This demonstration uses sample data and does not connect to a live SAGA Inventory account.</div></div>
-          <div className="demo-app" data-reveal><aside className="demo-sidebar"><div className="demo-brand"><img src="/saga-logo.png" alt="" width="32" height="32" /><b>SAGA</b></div><button className={demoView === 'Dashboard' ? 'active' : ''} onClick={() => {setDemoView('Dashboard'); setDemoQuery('')}}>Dashboard</button><button className={demoView === 'Products' ? 'active' : ''} onClick={() => {setDemoView('Products'); setDemoQuery('')}}>Products</button><button className={demoView === 'Customers' ? 'active' : ''} onClick={() => {setDemoView('Customers'); setDemoQuery('')}}>Customers</button><button className={demoView === 'Sales' ? 'active' : ''} onClick={() => {setDemoView('Sales'); setDemoQuery('')}}>Sales</button><button className={demoView === 'Deliveries' ? 'active' : ''} onClick={() => {setDemoView('Deliveries'); setDemoQuery('')}}>Deliveries</button><button className="reset" onClick={resetDemo}>Reset demo</button></aside><div className="demo-workspace"><header><b>{demoView}</b><span>Sample workspace</span></header><div key={demoView} className="demo-view-content">{renderDemoTable()}</div></div></div>
+          <div className="demo-app" data-reveal><aside className="demo-sidebar"><div className="demo-brand"><img src="/saga-logo.png" alt="" width="32" height="32" /><b>SAGA</b></div><button className={demoView === 'Dashboard' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Dashboard'); setDemoQuery('')}}>Dashboard</button><button className={demoView === 'Products' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Products'); setDemoQuery('')}}>Products{!demoTouched && <span className="demo-pulse" aria-hidden="true" />}</button><button className={demoView === 'Customers' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Customers'); setDemoQuery('')}}>Customers</button><button className={demoView === 'Sales' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Sales'); setDemoQuery('')}}>Sales</button><button className={demoView === 'Deliveries' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Deliveries'); setDemoQuery('')}}>Deliveries</button><button className="reset" onClick={resetDemo}>Reset demo</button></aside><div className="demo-workspace"><header><b>{demoView}</b><span>Sample workspace</span></header><div key={demoView} className="demo-view-content">{renderDemoTable()}</div></div></div>
         </div></section>
 
         <section id="how-it-works" className="section"><div className="container"><div className="section-heading" data-reveal><p className="eyebrow">A SIMPLER WAY TO MANAGE YOUR BUSINESS</p><h2>From Inventory to Delivery. Everything in One Organized Workflow.</h2><p>SAGA Inventory brings essential business operations together, helping your team organize products, manage sales, coordinate deliveries, and maintain better visibility across daily activities.</p></div>

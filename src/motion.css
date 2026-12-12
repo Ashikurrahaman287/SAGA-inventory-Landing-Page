@@ -113,9 +113,27 @@ html:not(.motion-ready) .section-heading .eyebrow::before { transform: scaleX(1)
   transform-origin: top;
 }
 
+/* --- Motion Phase 2 / Task 3: demo sidebar try-me pulse --- */
+.demo-pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  vertical-align: 1px;
+  animation: demo-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes demo-pulse {
+  0%, 100% { opacity: .45; transform: scale(.72); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
 /* --- Reduced motion: show everything immediately, no movement --- */
 @media (prefers-reduced-motion: reduce) {
   .hero-copy h1 .hl { background-size: 100% 6px; animation: none; }
+  .demo-pulse { animation: none; opacity: 1; transform: none; }
   .motion-ready [data-reveal]:not(.is-revealed) { opacity: 1; transform: none; }
   .hero-visual .browser-frame { animation: none; will-change: auto; }
   .site-header::after { transition: none; }
