@@ -337,6 +337,13 @@ function App() {
             <nav className="footer-nav" aria-labelledby="footer-company-heading">
               <h2 id="footer-company-heading">Company</h2>
               <a href="#contact">Contact Our Team</a>
+              <a href="https://www.facebook.com/spudblocks/" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a href="https://www.instagram.com/spudblocks_com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://x.com/superblocks" target="_blank" rel="noopener noreferrer">X</a>
+              <a href="https://www.linkedin.com/company/spudblocks" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://www.crunchbase.com/organization/spudblocks" target="_blank" rel="noopener noreferrer">Crunchbase</a>
+              <a href="https://spudblocks.medium.com/" target="_blank" rel="noopener noreferrer">Medium</a>
+              <a href="https://brandfetch.com/spudblocks.com/" target="_blank" rel="noopener noreferrer">Brandfetch</a>
             </nav>
           </div>
           <div className="footer-bottom">
