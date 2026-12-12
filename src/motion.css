@@ -91,8 +91,90 @@
 .section-heading.is-revealed .eyebrow::before { transform: scaleX(1); }
 html:not(.motion-ready) .section-heading .eyebrow::before { transform: scaleX(1); }
 
+/* --- Motion Phase 2 / Task 1: hero headline underline draw-in --- */
+.hero-copy h1 .hl {
+  background-image: linear-gradient(var(--mint), var(--mint));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: headline-underline-draw 700ms var(--motion-ease) 700ms forwards;
+}
+
+@keyframes headline-underline-draw {
+  from { background-size: 0% 6px; }
+  to { background-size: 100% 6px; }
+}
+
+/* --- Motion Phase 2 / Task 2: scroll-filling workflow line --- */
+.workflow::before {
+  transform: scaleY(var(--workflow-progress, 0));
+  transform-origin: top;
+}
+
+/* --- Motion Phase 2 / Task 3: demo sidebar try-me pulse --- */
+.demo-pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  vertical-align: 1px;
+  animation: demo-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes demo-pulse {
+  0%, 100% { opacity: .45; transform: scale(.72); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Motion Phase 2 / Task 4: back-to-top control --- */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary-teal);
+  color: var(--white);
+  box-shadow: 0 8px 22px rgba(16,42,42,.18);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--motion-hover) ease, transform var(--motion-hover) var(--motion-ease), visibility 0s linear var(--motion-hover);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.back-to-top:hover { background: #0B625C; }
+.back-to-top:active { transform: translateY(1px); }
+.back-to-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 768px) {
+  .back-to-top { right: 16px; bottom: 16px; }
+  .footer { padding-bottom: 76px; }
+}
+
 /* --- Reduced motion: show everything immediately, no movement --- */
 @media (prefers-reduced-motion: reduce) {
+  .hero-copy h1 .hl { background-size: 100% 6px; animation: none; }
+  .demo-pulse { animation: none; opacity: 1; transform: none; }
+  .back-to-top { transition: none; }
   .motion-ready [data-reveal]:not(.is-revealed) { opacity: 1; transform: none; }
   .hero-visual .browser-frame { animation: none; will-change: auto; }
   .site-header::after { transition: none; }

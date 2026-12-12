@@ -497,7 +497,6 @@ td { font-size: 14px; }
 .lightbox.closing { animation: lightbox-exit 220ms ease-in both; }
 .workflow { position: relative; }
 .workflow::before { position: absolute; top: 24px; bottom: 24px; left: 44px; z-index: 0; width: 2px; background: linear-gradient(to bottom, transparent, rgba(15,118,110,.25) 12%, rgba(45,212,191,.42) 88%, transparent); content: ""; transform: scaleY(1); transform-origin: top; pointer-events: none; }
-.workflow.is-revealed::before { animation: workflow-line-enter 620ms var(--motion-ease) both; }
 .workflow article { position: relative; transition: transform var(--motion-hover) var(--motion-ease), border-color var(--motion-hover) ease, background-color var(--motion-hover) ease; }
 .workflow article:hover { transform: translateY(-2px); }
 .workflow article > span { position: relative; z-index: 1; transition: transform var(--motion-hover) var(--motion-ease), background-color var(--motion-hover) ease; }
@@ -517,10 +516,6 @@ td { font-size: 14px; }
 @keyframes hero-item-in {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
-}
-@keyframes workflow-line-enter {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
 }
 @keyframes accent-line-in {
   from { transform: scaleX(0); }

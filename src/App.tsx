@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import BackToTop from './components/BackToTop'
 import CountUp from './components/CountUp'
+import useSectionProgress from './hooks/useSectionProgress'
 
 type DemoView = 'Dashboard' | 'Products' | 'Customers' | 'Sales' | 'Deliveries'
 
@@ -54,6 +56,9 @@ function App() {
   const [demoQuery, setDemoQuery] = useState('')
   const [saleFilter, setSaleFilter] = useState('All')
   const [deliveryFilter, setDeliveryFilter] = useState('All')
+  const [demoTouched, setDemoTouched] = useState(false)
+
+  useSectionProgress('.workflow', '--workflow-progress')
 
   const openLightbox = () => {
     setLightboxClosing(false)
@@ -210,7 +215,10 @@ function App() {
     return <div className="demo-panel"><div className="demo-toolbar"><label><span>Search deliveries</span><input value={demoQuery} onChange={(event) => setDemoQuery(event.target.value)} placeholder="Order or customer" /></label><label><span>Delivery status</span><select value={deliveryFilter} onChange={(event) => setDeliveryFilter(event.target.value)}><option>All</option><option>Scheduled</option><option>Out for delivery</option><option>Delivered</option></select></label></div><div className="table-scroll"><table><thead><tr><th>Order Reference</th><th>Customer</th><th>Assigned Rider</th><th>Delivery Status</th></tr></thead><tbody>{filtered.map((item) => <tr key={item.order}><td>{item.order}</td><td>{item.customer}</td><td>{item.rider}</td><td><span className="status success">{item.status}</span></td></tr>)}</tbody></table></div></div>
   }
 
+  const touchDemo = () => setDemoTouched(true)
+
   const resetDemo = () => {
+    touchDemo()
     setDemoView('Dashboard')
     setDemoQuery('')
     setSaleFilter('All')
@@ -230,12 +238,12 @@ function App() {
         </nav>
       </header>
 
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <section className="hero-section">
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="eyebrow">SAGA INVENTORY · BUSINESS MANAGEMENT SOFTWARE</p>
-              <h1>Take Control of Your Inventory. Run Your Business Smarter.</h1>
+              <h1>Take Control of Your Inventory. <span className="hl">Run Your Business Smarter.</span></h1>
               <p className="hero-lede">Manage products, stock levels, sales, customers, suppliers, packaging, deliveries, and operational expenses — all from one organized platform.</p>
               <div className="hero-actions"><a className="button button-primary" href="#contact">Contact Our Team</a><a className="button button-secondary" href="#features">Explore Features</a></div>
               <p className="hero-trust">One platform. Clearer operations. Better visibility.</p>
@@ -278,7 +286,7 @@ function App() {
         </div></section>
 
         <section id="demo" className="section section-dark"><div className="container"><div className="section-heading light" data-reveal><p className="eyebrow">INTERACTIVE PRODUCT PREVIEW</p><h2>Experience SAGA Inventory in Action</h2><p>Explore how SAGA Inventory organizes everyday business operations through a guided, interactive product experience.</p><div className="demo-disclosure">This demonstration uses sample data and does not connect to a live SAGA Inventory account.</div></div>
-          <div className="demo-app" data-reveal><aside className="demo-sidebar"><div className="demo-brand"><img src="/saga-logo.png" alt="" width="32" height="32" /><b>SAGA</b></div><button className={demoView === 'Dashboard' ? 'active' : ''} onClick={() => {setDemoView('Dashboard'); setDemoQuery('')}}>Dashboard</button><button className={demoView === 'Products' ? 'active' : ''} onClick={() => {setDemoView('Products'); setDemoQuery('')}}>Products</button><button className={demoView === 'Customers' ? 'active' : ''} onClick={() => {setDemoView('Customers'); setDemoQuery('')}}>Customers</button><button className={demoView === 'Sales' ? 'active' : ''} onClick={() => {setDemoView('Sales'); setDemoQuery('')}}>Sales</button><button className={demoView === 'Deliveries' ? 'active' : ''} onClick={() => {setDemoView('Deliveries'); setDemoQuery('')}}>Deliveries</button><button className="reset" onClick={resetDemo}>Reset demo</button></aside><div className="demo-workspace"><header><b>{demoView}</b><span>Sample workspace</span></header><div key={demoView} className="demo-view-content">{renderDemoTable()}</div></div></div>
+          <div className="demo-app" data-reveal><aside className="demo-sidebar"><div className="demo-brand"><img src="/saga-logo.png" alt="" width="32" height="32" /><b>SAGA</b></div><button className={demoView === 'Dashboard' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Dashboard'); setDemoQuery('')}}>Dashboard</button><button className={demoView === 'Products' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Products'); setDemoQuery('')}}>Products{!demoTouched && <span className="demo-pulse" aria-hidden="true" />}</button><button className={demoView === 'Customers' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Customers'); setDemoQuery('')}}>Customers</button><button className={demoView === 'Sales' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Sales'); setDemoQuery('')}}>Sales</button><button className={demoView === 'Deliveries' ? 'active' : ''} onClick={() => {touchDemo(); setDemoView('Deliveries'); setDemoQuery('')}}>Deliveries</button><button className="reset" onClick={resetDemo}>Reset demo</button></aside><div className="demo-workspace"><header><b>{demoView}</b><span>Sample workspace</span></header><div key={demoView} className="demo-view-content">{renderDemoTable()}</div></div></div>
         </div></section>
 
         <section id="how-it-works" className="section"><div className="container"><div className="section-heading" data-reveal><p className="eyebrow">A SIMPLER WAY TO MANAGE YOUR BUSINESS</p><h2>From Inventory to Delivery. Everything in One Organized Workflow.</h2><p>SAGA Inventory brings essential business operations together, helping your team organize products, manage sales, coordinate deliveries, and maintain better visibility across daily activities.</p></div>
@@ -344,6 +352,7 @@ function App() {
           setLightboxClosing(false)
         }
       }} role="dialog" aria-modal="true" aria-label={`${screenshots[selectedShot].name} screenshot preview`}><button type="button" className="lightbox-close" onClick={closeLightbox} aria-label="Close screenshot preview">×</button><img key={screenshots[selectedShot].file} src={`/screenshots/${screenshots[selectedShot].file}`} alt={`${screenshots[selectedShot].name} full-size preview`} /><div className="lightbox-controls"><button type="button" onClick={() => openShot(selectedShot - 1)} aria-label="Previous screenshot">←</button><button type="button" onClick={() => openShot(selectedShot + 1)} aria-label="Next screenshot">→</button></div></div>}
+      <BackToTop lightboxOpen={lightboxOpen} />
     </>
   )
 }
