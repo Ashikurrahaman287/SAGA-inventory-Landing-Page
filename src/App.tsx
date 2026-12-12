@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import BackToTop from './components/BackToTop'
 import CountUp from './components/CountUp'
 import useSectionProgress from './hooks/useSectionProgress'
 
@@ -237,7 +238,7 @@ function App() {
         </nav>
       </header>
 
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <section className="hero-section">
           <div className="container hero-grid">
             <div className="hero-copy">
@@ -351,6 +352,7 @@ function App() {
           setLightboxClosing(false)
         }
       }} role="dialog" aria-modal="true" aria-label={`${screenshots[selectedShot].name} screenshot preview`}><button type="button" className="lightbox-close" onClick={closeLightbox} aria-label="Close screenshot preview">×</button><img key={screenshots[selectedShot].file} src={`/screenshots/${screenshots[selectedShot].file}`} alt={`${screenshots[selectedShot].name} full-size preview`} /><div className="lightbox-controls"><button type="button" onClick={() => openShot(selectedShot - 1)} aria-label="Previous screenshot">←</button><button type="button" onClick={() => openShot(selectedShot + 1)} aria-label="Next screenshot">→</button></div></div>}
+      <BackToTop lightboxOpen={lightboxOpen} />
     </>
   )
 }
