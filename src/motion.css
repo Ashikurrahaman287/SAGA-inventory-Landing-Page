@@ -91,8 +91,25 @@
 .section-heading.is-revealed .eyebrow::before { transform: scaleX(1); }
 html:not(.motion-ready) .section-heading .eyebrow::before { transform: scaleX(1); }
 
+/* --- Motion Phase 2 / Task 1: hero headline underline draw-in --- */
+.hero-copy h1 .hl {
+  background-image: linear-gradient(var(--mint), var(--mint));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: headline-underline-draw 700ms var(--motion-ease) 700ms forwards;
+}
+
+@keyframes headline-underline-draw {
+  from { background-size: 0% 6px; }
+  to { background-size: 100% 6px; }
+}
+
 /* --- Reduced motion: show everything immediately, no movement --- */
 @media (prefers-reduced-motion: reduce) {
+  .hero-copy h1 .hl { background-size: 100% 6px; animation: none; }
   .motion-ready [data-reveal]:not(.is-revealed) { opacity: 1; transform: none; }
   .hero-visual .browser-frame { animation: none; will-change: auto; }
   .site-header::after { transition: none; }

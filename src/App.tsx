@@ -235,7 +235,7 @@ function App() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="eyebrow">SAGA INVENTORY · BUSINESS MANAGEMENT SOFTWARE</p>
-              <h1>Take Control of Your Inventory. Run Your Business Smarter.</h1>
+              <h1>Take Control of Your Inventory. <span className="hl">Run Your Business Smarter.</span></h1>
               <p className="hero-lede">Manage products, stock levels, sales, customers, suppliers, packaging, deliveries, and operational expenses — all from one organized platform.</p>
               <div className="hero-actions"><a className="button button-primary" href="#contact">Contact Our Team</a><a className="button button-secondary" href="#features">Explore Features</a></div>
               <p className="hero-trust">One platform. Clearer operations. Better visibility.</p>
